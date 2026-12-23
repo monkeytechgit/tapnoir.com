@@ -27,7 +27,26 @@ To show individual customer quotes on a product page, add real, attributable rev
 
 ## SEO content
 
-Titles, meta descriptions, and H1 keyword phrases are passed to `page()` and `intro()` in `tools/build.mjs`. The long-form buying guides live in `guides`, and FAQ entries live in `questions`. Every FAQ shown on a page is also added to that page's FAQPage structured data. The build also writes `sitemap.xml` with image entries and today's date, `robots.txt`, and `site.webmanifest`.
+Titles, meta descriptions, and H1 keyword phrases are passed to `page()` and `intro()` in `tools/build.mjs`. The long-form buying guides live in `guides`, and FAQ entries live in `questions`. Every FAQ shown on a page is also added to that page's FAQPage structured data. The build also writes `robots.txt`, `site.webmanifest`, and the sitemaps.
+
+## Sitemaps
+
+`sitemap.xml` is a sitemap index. It points to four sitemaps, so Google Search Console reports indexing for each section and language separately:
+
+| File | Contents |
+| --- | --- |
+| `sitemap-pages-en.xml` | The 10 English site pages (home, catalog, products, how it works, platform, teams, reviews, FAQ) |
+| `sitemap-blog-en.xml` | The English blog: index, 7 categories, and 80 articles |
+| `sitemap-pages-es.xml` | The 10 Spanish site pages |
+| `sitemap-blog-es.xml` | The Spanish blog: index, 7 categories, and 80 articles |
+
+- **Languages:** every URL lists its English and Spanish versions plus `x-default`, matching the page's own `hreflang` tags.
+- **Images:** each site page lists the product and content images inside its main content, with Spanish versions on Spanish pages. Each article lists its featured image. Blog listings list only their own share image.
+- **Dates:** `lastmod` is the date the page last changed.
+  - The build stores a fingerprint of every page and article in `tools/lastmod.json` and moves a date forward only when the content changes. Commit that file, or every page will get a new date on the next build.
+  - An edited article gets that day's date automatically, in both the sitemap and its `dateModified` structured data.
+  - To set the date by hand, add `updated: YYYY-MM-DD` to the article's front matter.
+- **Search Console:** submit `https://www.tapnoir.com/sitemap.xml` once; Google finds the four sitemaps from there. `robots.txt` also points to it.
 
 ## Languages
 

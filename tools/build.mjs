@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 // Generate the bilingual static site: English at the root, Spanish under /es/, and the blog in both languages.
 // Run from the project root: node tools/build.mjs   (then node tools/stage.mjs to refresh tapnoir/dist)
 // Copy lives in tools/content/en.mjs and es.mjs. Blog articles live in content/blog/<lang>/<id>.md.
@@ -11,7 +12,23 @@ import { parseArticle, slugify } from './markdown.mjs'
 const domain = 'https://www.tapnoir.com/'
 const brand = 'images/TapNoir-logo-fondo-blanco.png'
 const favicon = 'images/TapNoir-icono-512.png'
-const today = new Date().toISOString().slice(0,10)
+// Local calendar date (the build machine's time zone), not UTC.
+const today = new Date().toLocaleDateString('en-CA')
+// Last-modified dates for the sitemap and dateModified. Each page (and each article's Markdown source) is stored
+// with a content hash; the date only moves forward when that content actually changes. Commit tools/lastmod.json.
+const LASTMOD_FILE = 'tools/lastmod.json'
+const lastmodStore = existsSync(LASTMOD_FILE) ? JSON.parse(readFileSync(LASTMOD_FILE,'utf8')) : {}
+const lastmodSeen = new Set()
+function stamp(id, content, seed = today) {
+  const hash = createHash('sha1').update(content).digest('hex').slice(0,16)
+  const prev = lastmodStore[id]
+  lastmodSeen.add(id)
+  if (prev && prev.hash === hash) return prev.date
+  const date = prev ? today : seed
+  lastmodStore[id] = {hash, date}
+  return date
+}
+const later = (a,b) => (a > b ? a : b)
 const LANGS = {en, es}
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
 const plain = s => String(s).replace(/<[^>]+>/g,'').replaceAll('&amp;','&').replaceAll('&nbsp;',' ')
@@ -289,8 +306,18 @@ function page(k, key, {path, name, title, desc, content, image, schema=[], crumb
   if (depth) html = html.replace(/(\s(?:href|src|data-img)=")(?!https?:|#|\/|mailto:|tel:|data:)([^"]+)"/g,(m,a,b)=>`${a}${'../'.repeat(depth)}${b}"`)
   mkdirSync(dirname(path),{recursive:true})
   writeFileSync(path,html)
+  // Sitemap data: content images found in <main> (header, footer and dialogs are shared site chrome) plus the
+  // page's social image, the last-modified date, and the section the URL belongs to.
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
+  const found = [...main.matchAll(/(?:src|data-img)="(?:\.\.\/)*((?:images|assets)\/[^"#?]+\.(?:webp|png|jpe?g))"/g)].map(m=>m[1])
+  // Blog thumbnails belong to their own article, so listings and site pages do not repeat them.
+  const section = key.startsWith('post:') || key.startsWith('blog') ? 'blog' : 'pages'
+  const ownImages = section === 'blog' ? [] : found.filter(i=>!i.startsWith('images/blog/'))
+  const listing = section === 'blog' && !key.startsWith('post:')
+  const pageImages = [...new Set([image,...(listing?[]:images),...ownImages].filter(i=>i && !/^https?:/.test(i) && !/logo|icono|favicon/i.test(i)))]
+  const lastmod = modified || stamp(`page:${path}`, html)
   const entry = registry.get(key) || {}
-  entry[k.lang] = {path,url,images:[...new Set([image,...images].filter(i=>!/^https?:/.test(i)))]}
+  entry[k.lang] = {path,url,images:pageImages,lastmod,section,key}
   registry.set(key,entry)
 }
 function resolveKey(k, a, b) {
@@ -586,13 +613,18 @@ function loadArticles(k) {
     const file = `content/blog/${k.lang}/${p.id}.md`
     if (!existsSync(file)) continue
     let ctaKeys = []
-    const parsed = parseArticle(readFileSync(file,'utf8'),{
+    const source = readFileSync(file,'utf8')
+    const parsed = parseArticle(source,{
       resolve:key=>{ const [a,b] = key.split(':'); return resolveKey(k,a,b) },
       cta:prod=>{ ctaKeys.push(prod||p.product); return `@@CTA:${prod||p.product}@@` }
     })
     if (!parsed.meta.title || !parsed.meta.description) throw new Error(`${file}: title and description are required`)
     const words = parsed.words
-    list.push({...p, ...parsed, file, words, minutes:Math.max(3,Math.round(words/220)),
+    const published = p.date
+    const declared = parsed.meta.updated || published
+    // An edited article gets today's date automatically; front matter "updated:" can set it explicitly.
+    const modified = later(declared, stamp(`src:${file}`, source, declared))
+    list.push({...p, ...parsed, file, words, modified, minutes:Math.max(3,Math.round(words/220)),
       img:existsSync(`images/blog/${p.id}.webp`)?k.loc(`images/blog/${p.id}.webp`):k.cards.find(c=>c.id===(p.product==='google'?'google':p.product==='metal'?'metal':'classic')).img,
       path:postPath(k.L,p)})
   }
@@ -737,11 +769,11 @@ function buildBlog(k) {
   </section>
   ${closing(k)}`
     const posting = {'@type':'BlogPosting','@id':url+'#article',headline:plain(a.meta.title),description:plain(a.meta.meta||a.meta.description),image:{'@type':'ImageObject',url:domain+a.img,width:dims(a.img)[0],height:dims(a.img)[1]},
-      datePublished:a.date,dateModified:a.meta.updated||a.date,author:{'@type':'Organization',name:B.author,url:domain},publisher:{'@id':domain+'#organization'},
+      datePublished:a.date,dateModified:a.modified,author:{'@type':'Organization',name:B.author,url:domain},publisher:{'@id':domain+'#organization'},
       mainEntityOfPage:{'@id':url+'#webpage'},isPartOf:{'@id':blogUrl+'#blog'},inLanguage:L.htmlLang,articleSection:categories[a.cat][k.lang],wordCount:a.words,
       ...(a.meta.keywords?{keywords:a.meta.keywords}:{}),...(counterpart?{translationOfWork:undefined}:{})}
     page(k,'post:'+a.id,{path:a.path,altPath:counterpart?counterpart.path:undefined,name:plain(a.meta.title),title:`${a.meta.seoTitle||plain(a.meta.title)} | TapNoir`,desc:plain(a.meta.meta||a.meta.description),
-      content,image:a.img,imageAlt:a.meta.imageAlt||plain(a.meta.title),ogType:'article',preload:a.img,published:a.date,modified:a.meta.updated||a.date,
+      content,image:a.img,imageAlt:a.meta.imageAlt||plain(a.meta.title),ogType:'article',preload:a.img,published:a.date,modified:a.modified,
       crumbs:[...blogCrumbs,[categories[a.cat][k.lang],urlOf(catPath(L,a.cat))],[plain(a.meta.title),url]],schema:[posting]})
   }
   // RSS feed for each language
@@ -763,21 +795,49 @@ for (const dir of ['blog','es']) if (existsSync(dir)) rmSync(dir,{recursive:true
 buildSite(en)
 buildSite(es)
 
-// Sitemap with hreflang alternates and images
+// ---------- Sitemaps ----------
+// sitemap.xml is an index of four child sitemaps (site pages and blog, per language) so Search Console reports
+// indexing for each section separately. Every URL lists its hreflang alternates, its content images and a lastmod
+// date that only changes when the page changes.
 const entries = [...registry.values()]
-writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+const xml = v => String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')
+const imgUrl = img => domain + img.split('/').map(encodeURIComponent).join('/')
+const pageOrder = ['home','catalog','classic','metal','google','how','platform','teams','reviews','faq']
+const blogWeight = v => v.key==='blog' ? 0 : v.key.startsWith('blog:cat') ? 1 : 2
+const rank = e => { const i = pageOrder.indexOf(e.key); return i < 0 ? pageOrder.length : i }
+const urlBlock = (entry, v) => `  <url>
+    <loc>${xml(v.url)}</loc>
+    <lastmod>${v.lastmod}</lastmod>
+${Object.entries(entry).map(([l2,alt])=>`    <xhtml:link rel="alternate" hreflang="${LANGS[l2].hreflang}" href="${xml(alt.url)}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xml((entry.en||v).url)}"/>
+${v.images.slice(0,1000).map(img=>`    <image:image><image:loc>${xml(imgUrl(img))}</image:loc></image:image>`).join('\n')}
+  </url>`.replace(/\n\n/g,'\n')
+const sitemapFiles = []
+for (const lang of Object.keys(LANGS)) for (const section of ['pages','blog']) {
+  const rows = entries.filter(e=>e[lang]?.section===section).map(e=>({entry:e,v:e[lang]}))
+  if (!rows.length) continue
+  rows.sort((a,b)=> section==='pages' ? rank(a.v)-rank(b.v)
+    : blogWeight(a.v)-blogWeight(b.v) || b.v.lastmod.localeCompare(a.v.lastmod) || a.v.url.localeCompare(b.v.url))
+  const file = `sitemap-${section}-${lang}.xml`
+  writeFileSync(file,`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${entries.flatMap(entry=>Object.entries(entry).map(([lg,{url,images}])=>`  <url>
-    <loc>${url}</loc>
-    <lastmod>${today}</lastmod>
-${Object.entries(entry).map(([l2,v])=>`    <xhtml:link rel="alternate" hreflang="${LANGS[l2].hreflang}" href="${v.url}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${(entry.en||entry[lg]).url}"/>
-${images.map(img=>`    <image:image><image:loc>${domain+img}</image:loc></image:image>`).join('\n')}
-  </url>`)).join('\n')}
+${rows.map(r=>urlBlock(r.entry,r.v)).join('\n')}
 </urlset>\n`)
+  sitemapFiles.push({file, lastmod:rows.reduce((m,r)=>later(m,r.v.lastmod),''), count:rows.length})
+}
+writeFileSync('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapFiles.map(f=>`  <sitemap>
+    <loc>${domain}${f.file}</loc>
+    <lastmod>${f.lastmod}</lastmod>
+  </sitemap>`).join('\n')}
+</sitemapindex>\n`)
+// Drop stored dates for pages that no longer exist, then save.
+for (const id of Object.keys(lastmodStore)) if (!lastmodSeen.has(id)) delete lastmodStore[id]
+writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodStore).sort()), null, 1)+'\n')
 writeFileSync('site.webmanifest',JSON.stringify({name:'TapNoir',short_name:'TapNoir',description:'NFC digital business cards and Google review cards.',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#0b0b0c',icons:[{src:'/'+favicon,sizes:'512x512',type:'image/png',purpose:'any'}]},null,2)+'\n')
 writeFileSync('robots.txt',`User-agent: *
 Allow: /
 
 Sitemap: ${domain}sitemap.xml\n`)
-console.log('Built', entries.reduce((n,e)=>n+Object.keys(e).length,0), 'pages')
+console.log('Built', entries.reduce((n,e)=>n+Object.keys(e).length,0), 'pages;', sitemapFiles.map(f=>`${f.file} (${f.count})`).join(', '))
