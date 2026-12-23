@@ -12,7 +12,7 @@ const walk = dir => readdirSync(dir).flatMap(name => {
 const generated = ['.', 'es', 'blog'].filter(existsSync).flatMap(dir => dir === '.' ? readdirSync('.').filter(f => statSync(f).isFile()) : walk(dir))
 const pages = generated.filter(file => file.endsWith('.html'))
 const feeds = generated.filter(file => file.endsWith('feed.xml'))
-const files = new Set([...pages, ...feeds, ...readdirSync('.').filter(f => /^sitemap.*\.xml$/.test(f)), 'robots.txt', 'site.webmanifest', 'style.css', 'app.js', 'assets/inter-license.txt'])
+const files = new Set([...pages, ...feeds, ...readdirSync('.').filter(f => /^sitemap.*\.xml$/.test(f)), 'robots.txt', 'site.webmanifest', 'favicon.ico', 'favicon-48x48.png', 'favicon-96x96.png', 'favicon-192x192.png', 'apple-touch-icon.png', 'icon-maskable-512.png', 'images/TapNoir-icono-512.png', 'style.css', 'app.js', 'assets/inter-license.txt'])
 for (const file of [...pages, 'style.css']) {
   const content = readFileSync(file, 'utf8')
   for (const [asset] of content.matchAll(/(?:images|assets)\/[\w\-/]+\.(?:webp|png|jpg|svg|woff2)/g)) files.add(asset)

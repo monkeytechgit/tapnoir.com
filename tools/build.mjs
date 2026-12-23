@@ -262,9 +262,11 @@ function page(k, key, {path, name, title, desc, content, image, schema=[], crumb
   ${hreflangs}
   <link rel="alternate" hreflang="x-default" href="${xdefault}">${preload?`
   <link rel="preload" as="image" href="${preload}" fetchpriority="high">`:''}
-  <link rel="icon" type="image/png" sizes="512x512" href="${favicon}">
-  <link rel="apple-touch-icon" href="${favicon}">
-  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="TapNoir Blog${k.lang==='es'?' (español)':''}" href="${urlOf(L.paths.postDir+'feed.xml')}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="TapNoir">
@@ -835,7 +837,7 @@ ${sitemapFiles.map(f=>`  <sitemap>
 // Drop stored dates for pages that no longer exist, then save.
 for (const id of Object.keys(lastmodStore)) if (!lastmodSeen.has(id)) delete lastmodStore[id]
 writeFileSync(LASTMOD_FILE, JSON.stringify(Object.fromEntries(Object.entries(lastmodStore).sort()), null, 1)+'\n')
-writeFileSync('site.webmanifest',JSON.stringify({name:'TapNoir',short_name:'TapNoir',description:'NFC digital business cards and Google review cards.',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#0b0b0c',icons:[{src:'/'+favicon,sizes:'512x512',type:'image/png',purpose:'any'}]},null,2)+'\n')
+writeFileSync('site.webmanifest',JSON.stringify({name:'TapNoir',short_name:'TapNoir',description:'NFC digital business cards and Google review cards.',start_url:'/',display:'standalone',background_color:'#ffffff',theme_color:'#0b0b0c',icons:[{src:'/favicon-192x192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/'+favicon,sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)+'\n')
 writeFileSync('robots.txt',`User-agent: *
 Allow: /
 
