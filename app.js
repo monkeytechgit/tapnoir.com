@@ -2,6 +2,24 @@
 // With no endpoint, the request stays in this tab and can be copied by the visitor.
 const quoteEndpoint = ''
 
+// Interface text in the page's language (English unless the page is Spanish).
+const es = document.documentElement.lang.startsWith('es')
+const T = es ? {
+  intro:'Cuéntanos sobre tu pedido para preparar una solicitud personalizada.', rated:r=>'Calificación de '+r+' de 5', reviews:'reseñas',
+  labels:['Nombre','Correo','Teléfono','Código postal','Empresa','Producto','Cantidad','Detalles del proyecto'], heading:'Solicitud de cotización TapNoir',
+  noteSend:'Revisa tus datos antes de enviar tu solicitud a TapNoir.', noteCopy:'El envío en línea aún no está disponible. Copia tu solicitud para guardarla. Tus datos no se han enviado.',
+  send:'Enviar solicitud', copy:'Copiar solicitud', copied:'Solicitud copiada. No se envió ninguna información.', copyHelp:'Usa el comando Copiar de tu dispositivo para guardar el texto seleccionado.',
+  sending:'Enviando…', sent:'Gracias. Tu solicitud se envió a TapNoir.', failed:'No pudimos confirmar el envío. Inténtalo de nuevo o copia tu solicitud.',
+  done:'Listo', next:'Siguiente', locale:'es-MX'
+} : {
+  intro:'Tell us about your order to prepare a personalized request.', rated:r=>'Rated '+r+' out of 5', reviews:'reviews',
+  labels:['Name','Email','Phone','ZIP code','Company','Product','Quantity','Project details'], heading:'TapNoir quote request',
+  noteSend:'Review your details before sending your request to TapNoir.', noteCopy:'Online submission is not available yet. Copy your request to keep it for later. Your details have not been sent.',
+  send:'Send request', copy:'Copy request', copied:'Request copied. No information was sent.', copyHelp:'Use your device’s Copy command to save the selected text.',
+  sending:'Sending…', sent:'Thank you. Your request has been sent to TapNoir.', failed:'We couldn’t confirm delivery. Please try again or copy your request.',
+  done:'Done', next:'Next', locale:'en-US'
+}
+
 const one = (selector, root = document) => root.querySelector(selector)
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector))
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -19,7 +37,7 @@ function openProducts(show) {
 function openNavigation(show) {
   openProducts(false)
   menu.setAttribute('aria-expanded', String(show))
-  menu.setAttribute('aria-label', show ? 'Close navigation' : 'Open navigation')
+  menu.setAttribute('aria-label', show ? menu.dataset.close : menu.dataset.open)
   topBar.classList.toggle('open', show)
   if (show) dropdown.focus()
 }
@@ -77,13 +95,9 @@ const summary = one('textarea', review)
 const statusText = one('[role="status"]', review)
 const send = one('#submit-request')
 const edit = one('#edit-request')
-if (quoteEndpoint) one('p', form).textContent = 'Tell us about your order to prepare a personalized request.'
-const presets = {
-  'nfc-business-card': 'classic',
-  'metal-business-card': 'metal',
-  'google-review-card': 'google',
-  'reviews': 'google'
-}
+if (quoteEndpoint) one('p', form).textContent = T.intro
+// Product pages preselect their own card in the quote form.
+const presets = {classic: 'classic', metal: 'metal', google: 'google', reviews: 'google'}
 
 function showReview(show) {
   review.hidden = !show
@@ -100,8 +114,8 @@ function showProduct() {
   if (preview.hidden) return
   one('img', preview).src = option.dataset.img
   one('b', preview).textContent = option.textContent
-  one('.stars', preview).setAttribute('aria-label', 'Rated ' + option.dataset.rating + ' out of 5')
-  one('.rating > span:last-child', preview).textContent = option.dataset.rating + ' · ' + option.dataset.reviews + ' reviews'
+  one('.stars', preview).setAttribute('aria-label', T.rated(option.dataset.rating))
+  one('.rating > span:last-child', preview).textContent = option.dataset.rating + ' · ' + option.dataset.reviews + ' ' + T.reviews
 }
 form.elements.product.addEventListener('change', showProduct)
 
@@ -122,21 +136,15 @@ form.addEventListener('submit', event => {
   event.preventDefault()
   const fields = form.elements
   const entries = [
-    ['Name', fields.name.value],
-    ['Email', fields.email.value],
-    ['Phone', fields.phone.value],
-    ['ZIP code', fields.zip.value],
-    ['Company', fields.company.value],
-    ['Product', fields.product.selectedOptions[0].textContent],
-    ['Quantity', fields.quantity.value],
-    ['Project details', fields.details.value]
-  ]
-  summary.value = 'TapNoir quote request\n\n' + entries.filter(([, value]) => value.trim())
+    fields.name.value, fields.email.value, fields.phone.value, fields.zip.value, fields.company.value,
+    fields.product.selectedOptions[0].textContent, fields.quantity.value, fields.details.value
+  ].map((value, i) => [T.labels[i], value])
+  summary.value = T.heading + '\n\n' + entries.filter(([, value]) => value.trim())
     .map(([label, value]) => label + ': ' + value.trim()).join('\n')
   one('#review-note').textContent = quoteEndpoint
-    ? 'Review your details before sending your request to TapNoir.'
-    : 'Online submission is not available yet. Copy your request to keep it for later. Your details have not been sent.'
-  send.textContent = quoteEndpoint ? 'Send request' : 'Copy request'
+    ? T.noteSend
+    : T.noteCopy
+  send.textContent = quoteEndpoint ? T.send : T.copy
   showReview(true)
 })
 
@@ -145,16 +153,16 @@ send.onclick = async () => {
   if (!quoteEndpoint) {
     try {
       await navigator.clipboard.writeText(summary.value)
-      statusText.textContent = 'Request copied. No information was sent.'
+      statusText.textContent = T.copied
     } catch {
       summary.focus()
       summary.select()
-      statusText.textContent = 'Use your device’s Copy command to save the selected text.'
+      statusText.textContent = T.copyHelp
     }
     return
   }
   edit.disabled = send.disabled = true
-  send.textContent = 'Sending…'
+  send.textContent = T.sending
   try {
     const response = await fetch(quoteEndpoint, {
       method: 'POST',
@@ -163,13 +171,13 @@ send.onclick = async () => {
       signal: AbortSignal.timeout(15000)
     })
     if (!response.ok) throw new Error('Unable to send')
-    one('#review-note').textContent = 'Thank you. Your request has been sent to TapNoir.'
+    one('#review-note').textContent = T.sent
     form.reset()
     send.hidden = edit.hidden = true
   } catch {
-    statusText.textContent = 'We couldn’t confirm delivery. Please try again or copy your request.'
+    statusText.textContent = T.failed
   } finally {
-    send.textContent = 'Send request'
+    send.textContent = T.send
     edit.disabled = send.disabled = false
   }
 }
@@ -188,7 +196,7 @@ function stepTo(index) {
     markers[i].setAttribute('aria-current', i === index ? 'step' : 'false')
   })
   previous.disabled = current === 0
-  next.textContent = current === slides.length - 1 ? 'Done' : 'Next'
+  next.textContent = current === slides.length - 1 ? T.done : T.next
 }
 markers.forEach((marker, i) => marker.onclick = () => stepTo(i))
 for (const trigger of all('[data-tour]')) {
@@ -285,13 +293,13 @@ for (const calc of all('.calculator')) {
   const {people, cards, peopleOut, cardsOut, total} = calc.elements
   const fill = range => range.style.setProperty('--fill', (range.value - range.min) / (range.max - range.min) * 100 + '%')
   calc.oninput = () => {
-    peopleOut.value = Number(people.value).toLocaleString('en-US')
-    cardsOut.value = Number(cards.value).toLocaleString('en-US')
-    people.setAttribute('aria-valuetext', peopleOut.value + (people.value === '1' ? ' team member' : ' team members'))
-    cards.setAttribute('aria-valuetext', cardsOut.value + ' cards per person')
+    peopleOut.value = Number(people.value).toLocaleString(T.locale)
+    cardsOut.value = Number(cards.value).toLocaleString(T.locale)
+    people.setAttribute('aria-valuetext', calc.dataset.people.replace('{n}', peopleOut.value))
+    cards.setAttribute('aria-valuetext', calc.dataset.cards.replace('{n}', cardsOut.value))
     fill(people)
     fill(cards)
-    total.value = (people.valueAsNumber * cards.valueAsNumber).toLocaleString('en-US')
+    total.value = (people.valueAsNumber * cards.valueAsNumber).toLocaleString(T.locale)
   }
   calc.oninput()
 }
@@ -316,4 +324,65 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
     }
     art.onpointerleave = () => { scene.style.transform = '' }
   }
+}
+
+// Blog: filter the article list by search text and category without leaving the page.
+const blogSearch = one('[data-blog-search]')
+if (blogSearch) {
+  const cardsList = all('.blog-list .post-card')
+  const featured = one('.blog-list .post-card.featured')
+  const count = one('.result-count')
+  const empty = one('.no-results')
+  const chips = all('.chip[data-filter]')
+  const onCategoryPage = chips.some(chip => chip.getAttribute('aria-current') === 'page' && chip.dataset.filter)
+  let category = ''
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const apply = () => {
+    const words = normalize(blogSearch.value.trim()).split(/\s+/).filter(Boolean)
+    const filtering = words.length > 0 || category !== ''
+    let shown = 0
+    for (const card of cardsList) {
+      const match = words.every(word => normalize(card.dataset.text).includes(word)) && (!category || card.dataset.cat === category)
+      // The featured article stays on top until a filter is applied; then it is treated like any other result.
+      card.hidden = card === featured && !filtering ? false : !match
+      if (!card.hidden) shown++
+    }
+    count.textContent = count.dataset.count.replace('{n}', shown)
+    empty.hidden = shown > 0
+  }
+  blogSearch.addEventListener('input', apply)
+  // On the main blog page, chips filter in place; on category pages they stay normal links.
+  if (!onCategoryPage) for (const chip of chips) {
+    chip.addEventListener('click', event => {
+      event.preventDefault()
+      category = chip.dataset.filter
+      chips.forEach(c => c.setAttribute('aria-current', c === chip ? 'page' : 'false'))
+      apply()
+    })
+  }
+}
+
+// Article share: copy the page link.
+for (const button of all('[data-copy]')) {
+  button.onclick = async () => {
+    const label = one('span', button)
+    const original = label.textContent
+    try { await navigator.clipboard.writeText(button.dataset.copy) } catch { return }
+    label.textContent = button.dataset.done
+    setTimeout(() => { label.textContent = original }, 2000)
+  }
+}
+
+// Article table of contents: mark the section currently being read.
+const tocLinks = all('.toc a')
+if (tocLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map(tocLinks.map(link => [decodeURIComponent(link.hash.slice(1)), link]))
+  const spy = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      tocLinks.forEach(link => link.removeAttribute('aria-current'))
+      byId.get(entry.target.id)?.setAttribute('aria-current', 'true')
+    }
+  }, {rootMargin: '-20% 0px -70% 0px'})
+  byId.forEach((link, id) => { const target = document.getElementById(id); if (target) spy.observe(target) })
 }

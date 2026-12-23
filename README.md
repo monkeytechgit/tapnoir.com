@@ -4,7 +4,7 @@ Open `index.html` to preview the static website. The pages work without a build 
 
 ## Content and design
 
-Edit shared page markup, English copy, and metadata in `tools/build.mjs`. Edit the CSS in `style.css` and behavior in `app.js`. To regenerate the ten HTML pages and refresh the deployment directory, run these commands from the project root with Node.js installed.
+Edit shared page markup in `tools/build.mjs`. Page copy and metadata live in `tools/content/en.mjs` (English) and `tools/content/es.mjs` (Spanish). Edit the CSS in `style.css` and behavior in `app.js`. To regenerate all 196 HTML pages (10 site pages and the blog, in both languages) and refresh the deployment directory, run these commands from the project root with Node.js installed.
 
 ```sh
 node tools/build.mjs
@@ -28,3 +28,25 @@ To show individual customer quotes on a product page, add real, attributable rev
 ## SEO content
 
 Titles, meta descriptions, and H1 keyword phrases are passed to `page()` and `intro()` in `tools/build.mjs`. The long-form buying guides live in `guides`, and FAQ entries live in `questions`. Every FAQ shown on a page is also added to that page's FAQPage structured data. The build also writes `sitemap.xml` with image entries and today's date, `robots.txt`, and `site.webmanifest`.
+
+## Languages
+
+English pages sit at the site root. Spanish pages sit under `/es/` with Spanish slugs, for example `es/tarjeta-de-presentacion-nfc.html`. Every page links to its translation with `hreflang` tags (`en-US`, `es`, and `x-default`), and the header has a language switch. The sitemap lists both versions of every page.
+
+For an image with English text, put a Spanish copy at `<folder>/es/<same file name>`. Spanish pages use it automatically. `python3 tools/translate-images.py` recreates the Spanish product images in `images/productos/es/`. Small interface text inside phone and laptop screenshots stays in English.
+
+## Blog
+
+The blog has 80 articles, each in English (`/blog/`) and Spanish (`/es/blog/`). It also has 7 category pages and an RSS feed per language (`blog/feed.xml` and `es/blog/feed.xml`). The build adds BlogPosting, BreadcrumbList, and FAQPage structured data, a table of contents, related articles, and a product call to action.
+
+- **Registry:** `tools/blog/posts.mjs` lists each article's id, English and Spanish slugs, category, promoted product, and image search query, plus the category names and descriptions. The publish date comes from the article's position in the list.
+- **Article text:** `content/blog/en/<id>.md` and `content/blog/es/<id>.md`.
+  - The front matter sets `title`, `seoTitle` (the build adds " | TapNoir"; keep it under 56 characters), `description` (the on-page summary), optional `meta` (the meta description when `description` is longer than 155 characters), `imageAlt`, and `keywords`.
+  - After the `---` line comes the body in Markdown. It supports `:::takeaways`, `:::note`, `:::tip`, `:::warning` and `:::stat` blocks, tables, `- [x]` checklists, and blockquotes.
+  - Put a product call to action with `[[cta]]` or `[[cta:metal]]`, `[[cta:teams]]`, `[[cta:platform]]`, or `[[cta:google]]`.
+  - The article ends with `---faq` and `Q:`/`A:` pairs.
+- **Internal links:** write `@post:<id>`, `@category:<id>`, or a page key such as `@metal`, `@faq`, or `@platform`. The build turns each one into the right URL for the article's language.
+- **Images:** `images/blog/<id>.webp`, 1200×675. A Spanish version can go in `images/blog/es/`.
+  - `python3 tools/fetch-blog-images.py [ids]` downloads freely licensed photos from Wikimedia Commons. `OVERRIDES` holds the search query for each article. Author and license go to `images/blog/credits.json` and appear under each photo.
+  - `python3 tools/brand-blog-images.py` builds images from TapNoir product photos for: metal-nfc, share-without-app, elevator-pitch, onboarding-cards, trade-show-leads, corporate-gifts, review-link, gbp-checklist, material-footprint, and nfc-vs-qr. Running `fetch-blog-images.py` for those ids would replace them with stock photos.
+- **New article:** add it to `posts.mjs`, write both Markdown files, add an image, and rebuild.

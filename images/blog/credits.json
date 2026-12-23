@@ -1,0 +1,702 @@
+{
+ "what-is-nfc": {
+  "id": "File:Smartphone Battery cover with NFC antenna front.jpg",
+  "title": "Smartphone Battery cover with NFC antenna front",
+  "creator": "treaki",
+  "landing": "https://commons.wikimedia.org/wiki/File:Smartphone_Battery_cover_with_NFC_antenna_front.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "query": "nfc smartphone"
+ },
+ "nfc-vs-rfid": {
+  "id": "File:LTO-3 cartridge memory chip.jpg",
+  "title": "LTO-3 cartridge memory chip",
+  "creator": "Mister rf",
+  "landing": "https://commons.wikimedia.org/wiki/File:LTO-3_cartridge_memory_chip.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "rfid tag"
+ },
+ "nfc-vs-bluetooth": {
+  "id": "File:Bluetooth headset.jpg",
+  "title": "Bluetooth headset",
+  "creator": "Ed g2s",
+  "landing": "https://commons.wikimedia.org/wiki/File:Bluetooth_headset.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "query": "bluetooth wireless"
+ },
+ "nfc-tag-types": {
+  "id": "File:Ellison Road - 41 bus stop near field communication tag Murphy Rd Chermside L1010756.jpg",
+  "title": "Ellison Road - 41 bus stop near field communication tag Murphy Rd Chermside L1010756",
+  "creator": "John Robert McPherson",
+  "landing": "https://commons.wikimedia.org/wiki/File:Ellison_Road_-_41_bus_stop_near_field_communication_tag_Murphy_Rd_Chermside_L1010756.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "nfc sticker tag"
+ },
+ "turn-on-nfc": {
+  "id": "File:Blackview A60 Smartphone Android mobile phone and folio case.jpg",
+  "title": "Blackview A60 Smartphone Android mobile phone and folio case",
+  "creator": "Acabashi",
+  "landing": "https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_and_folio_case.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "smartphone settings"
+ },
+ "nfc-phones": {
+  "id": "File:Colored pen and smartphone on a table (Unsplash 36nRvt6EP2I).jpg",
+  "title": "Colored pen and smartphone on a table (Unsplash 36nRvt6EP2I)",
+  "creator": "Gabriel Santiago gabrielssantiago",
+  "landing": "https://commons.wikimedia.org/wiki/File:Colored_pen_and_smartphone_on_a_table_(Unsplash_36nRvt6EP2I).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "smartphones on a table"
+ },
+ "ndef": {
+  "id": "File:Code on computer monitor (Unsplash).jpg",
+  "title": "Code on computer monitor (Unsplash)",
+  "creator": "Markus Spiske markusspiske",
+  "landing": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "computer code screen"
+ },
+ "nfc-history": {
+  "id": "File:ポータブルなキャッシュレス決済端末 Portable cashless payment device.jpg",
+  "title": "ポータブルなキャッシュレス決済端末 Portable cashless payment device",
+  "creator": "RuinDig/Yuki Uchida",
+  "landing": "https://commons.wikimedia.org/wiki/File:%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%96%E3%83%AB%E3%81%AA%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AC%E3%82%B9%E6%B1%BA%E6%B8%88%E7%AB%AF%E6%9C%AB_Portable_cashless_payment_device.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "contactless payment terminal"
+ },
+ "nfc-range": {
+  "id": "File:Hand Holding Mobile Phone Snap Taking Photo (40821291134).jpg",
+  "title": "Hand Holding Mobile Phone Snap Taking Photo (40821291134)",
+  "creator": "Rawpixel Ltd",
+  "landing": "https://commons.wikimedia.org/wiki/File:Hand_Holding_Mobile_Phone_Snap_Taking_Photo_(40821291134).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "hand holding phone"
+ },
+ "nfc-lifespan": {
+  "id": "File:Leather bi-fold wallet by Eugene Pik (2021) 04.jpg",
+  "title": "Leather bi-fold wallet by Eugene Pik (2021) 04",
+  "creator": "Eugenepik",
+  "landing": "https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "wallet cards"
+ },
+ "nfc-uses": {
+  "id": "File:MBTA Contactless Fare Reader on Type 7 Green Line train.jpg",
+  "title": "MBTA Contactless Fare Reader on Type 7 Green Line train",
+  "creator": "4300streetcar",
+  "landing": "https://commons.wikimedia.org/wiki/File:MBTA_Contactless_Fare_Reader_on_Type_7_Green_Line_train.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "contactless"
+ },
+ "nfc-business-card": {
+  "id": "File:WMW business card.png",
+  "title": "WMW business card",
+  "creator": "Unknown authorUnknown author",
+  "landing": "https://commons.wikimedia.org/wiki/File:WMW_business_card.png",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:WMW_business_card.png",
+  "query": "business card"
+ },
+ "digital-business-card": {
+  "id": "File:Girl listening to music with a smartphone.jpg",
+  "title": "Girl listening to music with a smartphone",
+  "creator": "Jerónimo  Roure",
+  "landing": "https://commons.wikimedia.org/wiki/File:Girl_listening_to_music_with_a_smartphone.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "smartphone contact"
+ },
+ "create-digital-card": {
+  "id": "File:Framework Laptop - the Design Museum.jpg",
+  "title": "Framework Laptop - the Design Museum",
+  "creator": "The Design Museum and the photographer Felix Speller.",
+  "landing": "https://commons.wikimedia.org/wiki/File:Framework_Laptop_-_the_Design_Museum.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "laptop design work"
+ },
+ "what-to-put": {
+  "id": "File:Stay at the Flamingo Lodge (53467797751).jpg",
+  "title": "Stay at the Flamingo Lodge (53467797751)",
+  "creator": "evergladesnps",
+  "landing": "https://commons.wikimedia.org/wiki/File:Stay_at_the_Flamingo_Lodge_(53467797751).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Stay_at_the_Flamingo_Lodge_(53467797751).jpg",
+  "query": "business cards desk"
+ },
+ "design-tips": {
+  "id": "File:Logo font selection - graphic design.jpg",
+  "title": "Logo font selection - graphic design",
+  "creator": "Claireneon",
+  "landing": "https://commons.wikimedia.org/wiki/File:Logo_font_selection_-_graphic_design.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "graphic design"
+ },
+ "card-size": {
+  "id": "File:Standardgraph 2522 2.5–7 mm lettering guides.jpg",
+  "title": "Standardgraph 2522 2.5–7 mm lettering guides",
+  "creator": "Lucasbosch",
+  "landing": "https://commons.wikimedia.org/wiki/File:Standardgraph_2522_2.5%E2%80%937_mm_lettering_guides.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "ruler measuring"
+ },
+ "metal-worth-it": {
+  "id": "File:Card puncher - NARA - 513295.jpg",
+  "title": "A woman with a Hollerith pantograph punch, the keyboard is for the 1940 US census population card(Truesdell p.",
+  "creator": "Unknown authorUnknown author or not provided",
+  "landing": "https://commons.wikimedia.org/wiki/File:Card_puncher_-_NARA_-_513295.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Card_puncher_-_NARA_-_513295.jpg",
+  "query": "black card"
+ },
+ "pvc-vs-metal": {
+  "id": "File:Credit-cards.jpg",
+  "title": "Credit-cards",
+  "creator": "Lotus Head from Johannesburg, Gauteng, South Africa",
+  "landing": "https://commons.wikimedia.org/wiki/File:Credit-cards.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 2.5",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "query": "credit cards"
+ },
+ "card-etiquette": {
+  "id": "File:Business agreement handshake at coffee shop.jpg",
+  "title": "Business agreement handshake at coffee shop",
+  "creator": "rawpixel.com",
+  "landing": "https://commons.wikimedia.org/wiki/File:Business_agreement_handshake_at_coffee_shop.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "handshake business"
+ },
+ "vcard": {
+  "id": "File:Address book 1.jpg",
+  "title": "Address book 1",
+  "creator": "Mx. Granger",
+  "landing": "https://commons.wikimedia.org/wiki/File:Address_book_1.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "address book contacts"
+ },
+ "profile-best-practices": {
+  "id": "File:Smartphone Use.jpg",
+  "title": "Smartphone Use",
+  "creator": "Océanos y dados",
+  "landing": "https://commons.wikimedia.org/wiki/File:Smartphone_Use.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "smartphone screen in hand"
+ },
+ "card-mistakes": {
+  "id": "File:2015 Madeira Samsung (48).jpg",
+  "title": "2015 Madeira Samsung (48)",
+  "creator": "Mattes",
+  "landing": "https://commons.wikimedia.org/wiki/File:2015_Madeira_Samsung_(48).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "paper trash"
+ },
+ "paper-cost": {
+  "id": "File:Paper mill wood-chip stockpile.jpg",
+  "title": "Paper mill wood-chip stockpile",
+  "creator": "Quintin Soloviev",
+  "landing": "https://commons.wikimedia.org/wiki/File:Paper_mill_wood-chip_stockpile.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "paper mill"
+ },
+ "digital-greener": {
+  "id": "File:Green leaf texture.jpg",
+  "title": "Green leaf texture",
+  "creator": "Martin Vorel martinvorel.com",
+  "landing": "https://commons.wikimedia.org/wiki/File:Green_leaf_texture.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "green leaf"
+ },
+ "recycling-facts": {
+  "id": "File:Paper recycling in Ponte a Serraglio.JPG",
+  "title": "Paper recycling in Ponte a Serraglio",
+  "creator": "H005",
+  "landing": "https://commons.wikimedia.org/wiki/File:Paper_recycling_in_Ponte_a_Serraglio.JPG",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Paper_recycling_in_Ponte_a_Serraglio.JPG",
+  "query": "paper recycling"
+ },
+ "paperless-booth": {
+  "id": "File:Mollbrinks Gallery exhibition stand at the London Art Fair 20250121 201154 04.jpg",
+  "title": "Mollbrinks Gallery exhibition stand at the London Art Fair 20250121 201154 04",
+  "creator": "Jpbowen",
+  "landing": "https://commons.wikimedia.org/wiki/File:Mollbrinks_Gallery_exhibition_stand_at_the_London_Art_Fair_20250121_201154_04.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "exhibition stand"
+ },
+ "sustainable-branding": {
+  "id": "File:Canadian Kraft Paper mill.jpg",
+  "title": "Canadian Kraft Paper mill",
+  "creator": "Quintin Soloviev",
+  "landing": "https://commons.wikimedia.org/wiki/File:Canadian_Kraft_Paper_mill.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "kraft paper"
+ },
+ "printing-footprint": {
+  "id": "File:Servicing the old office printer.jpg",
+  "title": "Servicing the old office printer",
+  "creator": "Shixart1985",
+  "landing": "https://commons.wikimedia.org/wiki/File:Servicing_the_old_office_printer.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "printer office"
+ },
+ "green-office": {
+  "id": "File:Succulent office plants (Unsplash).jpg",
+  "title": "Succulent office plants (Unsplash)",
+  "creator": "Alvin Engler englr",
+  "landing": "https://commons.wikimedia.org/wiki/File:Succulent_office_plants_(Unsplash).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "office plants"
+ },
+ "paper-savings": {
+  "id": "File:Spring forest Yyteri 3.jpg",
+  "title": "Spring forest Yyteri 3",
+  "creator": "kallerna",
+  "landing": "https://commons.wikimedia.org/wiki/File:Spring_forest_Yyteri_3.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "forest trees"
+ },
+ "conference-networking": {
+  "id": "File:Speed Networking Reception at the 2025 National Urban League Conference - 02.jpg",
+  "title": "Speed Networking Reception at the 2025 National Urban League Conference - 02",
+  "creator": "Danielle G. Campbell",
+  "landing": "https://commons.wikimedia.org/wiki/File:Speed_Networking_Reception_at_the_2025_National_Urban_League_Conference_-_02.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "conference networking"
+ },
+ "follow-up": {
+  "id": "File:Correo Central de Chile.jpg",
+  "title": "Correo Central de Chile",
+  "creator": "Mavebo999777666",
+  "landing": "https://commons.wikimedia.org/wiki/File:Correo_Central_de_Chile.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "email inbox"
+ },
+ "real-estate-cards": {
+  "id": "File:Phillips-Sale House -- Victoria Texas.jpg",
+  "title": "Phillips-Sale House -- Victoria Texas",
+  "creator": "Jim Evans",
+  "landing": "https://commons.wikimedia.org/wiki/File:Phillips-Sale_House_--_Victoria_Texas.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "house for sale"
+ },
+ "sales-team-roi": {
+  "id": "File:OpenPlanRedBalloon1.jpg",
+  "title": "OpenPlanRedBalloon1",
+  "creator": "VeronicaTherese",
+  "landing": "https://commons.wikimedia.org/wiki/File:OpenPlanRedBalloon1.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "open plan office"
+ },
+ "introverts": {
+  "id": "File:Top view of the cup of coffee with cinnamon on an open book and a donut next to it.jpg",
+  "title": "Top view of the cup of coffee with cinnamon on an open book and a donut next to it",
+  "creator": "Shixart1985",
+  "landing": "https://commons.wikimedia.org/wiki/File:Top_view_of_the_cup_of_coffee_with_cinnamon_on_an_open_book_and_a_donut_next_to_it.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "book and coffee cup"
+ },
+ "linkedin-vs-card": {
+  "id": "File:Man with smartphone and laptop (Unsplash).jpg",
+  "title": "Man with smartphone and laptop (Unsplash)",
+  "creator": "Alejandro Escamilla alejandroescamilla",
+  "landing": "https://commons.wikimedia.org/wiki/File:Man_with_smartphone_and_laptop_(Unsplash).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "laptop and smartphone on desk"
+ },
+ "first-impressions": {
+  "id": "File:Business man and woman handshake in work office.jpg",
+  "title": "Business man and woman handshake in work office",
+  "creator": "perzon seo",
+  "landing": "https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "business handshake"
+ },
+ "more-reviews": {
+  "id": "File:Van Gogh - Interieur eines Restaurants.jpeg",
+  "title": "Interior of a restaurant",
+  "creator": "Vincent van Gogh",
+  "landing": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Interieur_eines_Restaurants.jpeg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Interieur_eines_Restaurants.jpeg",
+  "query": "restaurant interior"
+ },
+ "reviews-local-seo": {
+  "id": "File:Former storefronts, 23rd Street, South Side, 2021-07-15.jpg",
+  "title": "Former storefronts, 23rd Street, South Side, 2021-07-15",
+  "creator": "Cbaile19",
+  "landing": "https://commons.wikimedia.org/wiki/File:Former_storefronts,_23rd_Street,_South_Side,_2021-07-15.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "street storefronts"
+ },
+ "negative-reviews": {
+  "id": "File:John Bull's complaint to the public schoolmaster. (BM 1868,0808.9130).jpg",
+  "title": "John Bull's complaint to the public schoolmaster.",
+  "creator": "Print made by: John Doyle (HB)\n\nPublished by: Edward McLean",
+  "landing": "https://commons.wikimedia.org/wiki/File:John_Bull%27s_complaint_to_the_public_schoolmaster._(BM_1868,0808.9130).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:John_Bull%27s_complaint_to_the_public_schoolmaster._(BM_1868,0808.9130).jpg",
+  "query": "complaint letter"
+ },
+ "review-gating": {
+  "id": "File:Iron gate leading nowhere.jpg",
+  "title": "Iron gate leading nowhere",
+  "creator": "Tobias ToMar Maier",
+  "landing": "https://commons.wikimedia.org/wiki/File:Iron_gate_leading_nowhere.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "iron gate"
+ },
+ "pay-for-reviews": {
+  "id": "File:US Dollar banknotes I.jpg",
+  "title": "US Dollar banknotes I",
+  "creator": "Milad Mosapoor",
+  "landing": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:US_Dollar_banknotes_I.jpg",
+  "query": "US dollar banknotes"
+ },
+ "restaurant-reviews": {
+  "id": "File:Restaurant table at Amantaka luxury Resort & Hotel in Luang Prabang Laos.jpg",
+  "title": "Restaurant table at Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+  "creator": "Basile Morin",
+  "landing": "https://commons.wikimedia.org/wiki/File:Restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "restaurant table"
+ },
+ "salon-reviews": {
+  "id": "File:Hair Salon In Iran.jpg",
+  "title": "Hair Salon In Iran",
+  "creator": "Mostafameraji",
+  "landing": "https://commons.wikimedia.org/wiki/File:Hair_Salon_In_Iran.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "hair salon"
+ },
+ "contractor-reviews": {
+  "id": "File:Auger drilling tools at a construction site in Takanawa, Tokyo.jpg",
+  "title": "Auger drilling tools at a construction site in Takanawa, Tokyo",
+  "creator": "Syced",
+  "landing": "https://commons.wikimedia.org/wiki/File:Auger_drilling_tools_at_a_construction_site_in_Takanawa,_Tokyo.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "construction tools"
+ },
+ "clinic-reviews": {
+  "id": "File:A dental chart and teeth x-rays on a computer screen in a modern dental clinic 02.jpg",
+  "title": "A dental chart and teeth x-rays on a computer screen in a modern dental clinic 02",
+  "creator": "Harrison Keely",
+  "landing": "https://commons.wikimedia.org/wiki/File:A_dental_chart_and_teeth_x-rays_on_a_computer_screen_in_a_modern_dental_clinic_02.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "dental clinic"
+ },
+ "how-many-reviews": {
+  "id": "File:Food display case at the counter of French Coffee Shop, Dieppe 2026-05-11.jpg",
+  "title": "Food display case at the counter of French Coffee Shop, Dieppe 2026-05-11",
+  "creator": "Andy Li",
+  "landing": "https://commons.wikimedia.org/wiki/File:Food_display_case_at_the_counter_of_French_Coffee_Shop,_Dieppe_2026-05-11.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "coffee shop counter"
+ },
+ "gimmick": {
+  "id": "File:Cashless-Payment-Device.jpg",
+  "title": "Cashless-Payment-Device",
+  "creator": "RuinDig/Yuki Uchida",
+  "landing": "https://commons.wikimedia.org/wiki/File:Cashless-Payment-Device.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "contactless payment terminal"
+ },
+ "hacked": {
+  "id": "File:Internet Security Padlock for VPN & Online Privacy.jpg",
+  "title": "Internet Security Padlock for VPN & Online Privacy",
+  "creator": "mikemacmarketing",
+  "landing": "https://commons.wikimedia.org/wiki/File:Internet_Security_Padlock_for_VPN_%26_Online_Privacy.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "padlock security"
+ },
+ "paper-dead": {
+  "id": "File:Rolodex™ 67236 Rotary Business Card File.jpg",
+  "title": "Rolodex™ 67236 Rotary Business Card File",
+  "creator": "Poolcode",
+  "landing": "https://commons.wikimedia.org/wiki/File:Rolodex%E2%84%A2_67236_Rotary_Business_Card_File.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "rolodex"
+ },
+ "rfid-skimming": {
+  "id": "File:WalletMpegMan.jpg",
+  "title": "WalletMpegMan",
+  "creator": "The original uploader was TheArmadillo at English Wikipedia.. Uploaded to Common",
+  "landing": "https://commons.wikimedia.org/wiki/File:WalletMpegMan.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "query": "wallet"
+ },
+ "nfc-tracking": {
+  "id": "File:Surveillance camera in Königsdorf.jpg",
+  "title": "Surveillance camera in Königsdorf",
+  "creator": "Holzklöppel",
+  "landing": "https://commons.wikimedia.org/wiki/File:Surveillance_camera_in_K%C3%B6nigsdorf.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "surveillance camera"
+ },
+ "metal-pretentious": {
+  "id": "File:Brushed metal.jpg",
+  "title": "Brushed metal",
+  "creator": "Gordeonbleu (talk)",
+  "landing": "https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:Brushed_metal.jpg",
+  "query": "brushed metal"
+ },
+ "subscriptions": {
+  "id": "File:WallCalendar.jpg",
+  "title": "WallCalendar",
+  "creator": "Claudio Elias",
+  "landing": "https://commons.wikimedia.org/wiki/File:WallCalendar.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/File:WallCalendar.jpg",
+  "query": "wall calendar"
+ },
+ "quishing": {
+  "id": "File:Munzee Scavenger Hunt Game QR Code Sticker - Spring Lake Park Reserve, Minnesota (28519465928).jpg",
+  "title": "Munzee Scavenger Hunt Game QR Code Sticker - Spring Lake Park Reserve, Minnesota (28519465928)",
+  "creator": "Tony Webster from Minneapolis, Minnesota, United States",
+  "landing": "https://commons.wikimedia.org/wiki/File:Munzee_Scavenger_Hunt_Game_QR_Code_Sticker_-_Spring_Lake_Park_Reserve,_Minnesota_(28519465928).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "QR code sticker"
+ },
+ "phones-replace": {
+  "id": "File:Black smartphone in hand (Unsplash).jpg",
+  "title": "Black smartphone in hand (Unsplash)",
+  "creator": "Dennis Cortés cortes",
+  "landing": "https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "smartphone hand"
+ },
+ "fake-reviews": {
+  "id": "File:Property Law - Gavel and Block and House Keys.jpg",
+  "title": "Property Law - Gavel and Block and House Keys",
+  "creator": "advokatsmart.no",
+  "landing": "https://commons.wikimedia.org/wiki/File:Property_Law_-_Gavel_and_Block_and_House_Keys.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "gavel law"
+ },
+ "lawyers": {
+  "id": "File:Ghalib Law Library Books on the shelve.jpg",
+  "title": "Ghalib Law Library Books on the shelve",
+  "creator": "Iliaswiki23",
+  "landing": "https://commons.wikimedia.org/wiki/File:Ghalib_Law_Library_Books_on_the_shelve.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "law library books"
+ },
+ "healthcare": {
+  "id": "File:2023 Stetoskop.jpg",
+  "title": "2023 Stetoskop",
+  "creator": "Jacek Halicki",
+  "landing": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "stethoscope"
+ },
+ "events": {
+  "id": "File:Audience during the Language Diversity Conference 2026.jpg",
+  "title": "Audience during the Language Diversity Conference 2026",
+  "creator": "Mammysou17",
+  "landing": "https://commons.wikimedia.org/wiki/File:Audience_during_the_Language_Diversity_Conference_2026.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "conference audience"
+ },
+ "startups": {
+  "id": "File:BMW Startup Garage Office 2.jpg",
+  "title": "BMW Startup Garage Office 2",
+  "creator": "Marvel44",
+  "landing": "https://commons.wikimedia.org/wiki/File:BMW_Startup_Garage_Office_2.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "startup office"
+ },
+ "financial-advisors": {
+  "id": "File:Calculator-385506 1280.jpg",
+  "title": "Calculator-385506 1280",
+  "creator": "Steve Buissinne",
+  "landing": "https://commons.wikimedia.org/wiki/File:Calculator-385506_1280.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "financial planning calculator"
+ },
+ "freelancers": {
+  "id": "File:Man working on laptop in a cafe setting.jpg",
+  "title": "Man working on laptop in a cafe setting",
+  "creator": "Shixart1985",
+  "landing": "https://commons.wikimedia.org/wiki/File:Man_working_on_laptop_in_a_cafe_setting.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "query": "working on laptop in cafe"
+ },
+ "nfc-chip": {
+  "id": "File:RFID Chip 006.JPG",
+  "title": "RFID Chip 006",
+  "creator": "No machine-readable author provided. Maschinenjunge assumed (based on copyright ",
+  "landing": "https://commons.wikimedia.org/wiki/File:RFID_Chip_006.JPG",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "RFID tag chip"
+ },
+ "card-history": {
+  "id": "File:Card, visiting (AM 1968.62-1).jpg",
+  "title": "Card, visiting",
+  "creator": "",
+  "landing": "https://commons.wikimedia.org/wiki/File:Card,_visiting_(AM_1968.62-1).jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "query": "visiting card 19th century"
+ },
+ "cards-thrown-away": {
+  "id": "File:20080826 Waste Paper.jpg",
+  "title": "20080826 Waste Paper",
+  "creator": "Wutsje",
+  "landing": "https://commons.wikimedia.org/wiki/File:20080826_Waste_Paper.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "query": "waste paper recycling"
+ },
+ "networking-roi": {
+  "id": "File:Business man with graph chart on iPad.jpg",
+  "title": "Business man with graph chart on iPad",
+  "creator": "PXHERE",
+  "landing": "https://commons.wikimedia.org/wiki/File:Business_man_with_graph_chart_on_iPad.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "business chart graph"
+ },
+ "personal-branding": {
+  "id": "File:Agfa F28mm ver 01 02.jpg",
+  "title": "Agfa F28mm ver 01 02",
+  "creator": "Alexey V. Kurochkin",
+  "landing": "https://commons.wikimedia.org/wiki/File:Agfa_F28mm_ver_01_02.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "query": "camera lens"
+ },
+ "collect-leads": {
+  "id": "File:Clipboard on a table with steps listed on it.jpg",
+  "title": "Clipboard on a table with steps listed on it",
+  "creator": "RyanT27",
+  "landing": "https://commons.wikimedia.org/wiki/File:Clipboard_on_a_table_with_steps_listed_on_it.jpg",
+  "provider": "Wikimedia Commons",
+  "license_label": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "query": "clipboard"
+ }
+}
