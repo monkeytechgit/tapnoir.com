@@ -8,7 +8,7 @@ import es from './content/es.mjs'
 import { posts, categories } from './blog/posts.mjs'
 import { parseArticle, slugify } from './markdown.mjs'
 
-const domain = 'https://tapnoir.com/'
+const domain = 'https://www.tapnoir.com/'
 const brand = 'images/TapNoir-logo-fondo-blanco.png'
 const favicon = 'images/TapNoir-icono-512.png'
 const today = new Date().toISOString().slice(0,10)

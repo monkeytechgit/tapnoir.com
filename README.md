@@ -11,7 +11,7 @@ node tools/build.mjs
 node tools/stage.mjs
 ```
 
-Regeneration replaces direct edits to the HTML files. The canonical domain used for metadata and the sitemap is `https://tapnoir.com/`. Change the `domain` constant in the generator if the public domain changes.
+Regeneration replaces direct edits to the HTML files. The canonical domain used for metadata and the sitemap is `https://www.tapnoir.com/`. Change the `domain` constant in the generator if the public domain changes.
 
 ## Quote requests
 
