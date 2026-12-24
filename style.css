@@ -41,7 +41,7 @@ img{max-width:100%;height:auto}
 .nav-quote{font-size:.925rem;min-height:44px;padding:0 22px}
 nav,.products-nav>button{display:flex;align-items:center}
 nav{gap:clamp(22px,2.5vw,42px);font-size:.95rem;font-weight:510}
-nav>a,.products-nav>button{position:relative;line-height:44px}
+nav>a,.products-nav>button{position:relative;line-height:44px;white-space:nowrap}
 nav>a:after,.products-nav>button:after{content:"";position:absolute;bottom:5px;height:1px;inset-inline:0;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 nav>a:is([aria-current],:hover):after,.products-nav>button[aria-expanded=true]:after{transform:scaleX(1)}
 .products-nav{position:relative}
@@ -891,3 +891,17 @@ nav.toc{display:block;position:static;max-height:none;overflow:visible;padding:0
 .post-content li.check{list-style:none;position:relative;margin-left:-1.3em;padding-left:1.9em}
 .post-content li.check:before{content:"";position:absolute;left:0;top:.42em;width:1.05em;height:1.05em;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 12.5 4 4 8-9%27/%3E%3C/svg%3E") center/70% no-repeat}
 .post-content blockquote p{margin:0}.post-content blockquote p+p{margin-top:.75em}
+/* Tablet landscape (1021-1200px): keep the full menu on one line in both languages. */
+@media (min-width:1021px) and (max-width:1200px){
+  .nav{gap:16px}
+  .logo{width:150px}
+  nav{gap:clamp(14px,1.6vw,22px);font-size:.9rem}
+  .nav-quote{padding:0 16px;font-size:.88rem}
+  .lang-switch{padding:0 10px}
+}
+/* Spanish labels are longer: below 1100px show only the globe in the language switch. */
+@media (min-width:1021px) and (max-width:1100px){
+  html[lang^="es"] nav{gap:13px}
+  html[lang^="es"] .lang-switch span{display:none}
+  html[lang^="es"] .lang-switch{padding:0 9px}
+}
