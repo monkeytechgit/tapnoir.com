@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto'
 // Generate the bilingual static site: English at the root, Spanish under /es/, and the blog in both languages.
-// Run from the project root: node tools/build.mjs   (then node tools/stage.mjs to refresh tapnoir/dist)
+// Run from the project root: node tools/build.mjs   GitHub Pages serves the result from the repository root.
 // Copy lives in tools/content/en.mjs and es.mjs. Blog articles live in content/blog/<lang>/<id>.md.
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync, rmSync } from 'node:fs'
 import { dirname } from 'node:path'

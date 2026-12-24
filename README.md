@@ -1,21 +1,20 @@
 # TapNoir website
 
-Open `index.html` to preview the static website. The pages work without a build step. The deployment copy in `tapnoir/dist/` includes the referenced images, font, scripts, styles, sitemap, and crawler instructions. The ZIP contains this directory’s contents.
+Open `index.html` to preview the static website. The pages work without a build step. GitHub Pages publishes the site from the root of this repository at `https://www.tapnoir.com/`. There is no separate deployment folder: the generated HTML, sitemaps, `robots.txt`, and favicons live at the root.
 
 ## Content and design
 
-Edit shared page markup in `tools/build.mjs`. Page copy and metadata live in `tools/content/en.mjs` (English) and `tools/content/es.mjs` (Spanish). Edit the CSS in `style.css` and behavior in `app.js`. To regenerate all 196 HTML pages (10 site pages and the blog, in both languages) and refresh the deployment directory, run these commands from the project root with Node.js installed.
+Edit shared page markup in `tools/build.mjs`. Page copy and metadata live in `tools/content/en.mjs` (English) and `tools/content/es.mjs` (Spanish). Edit the CSS in `style.css` and behavior in `app.js`. To regenerate all 196 HTML pages (10 site pages and the blog, in both languages), run this command from the project root with Node.js installed, then commit and push.
 
 ```sh
 node tools/build.mjs
-node tools/stage.mjs
 ```
 
 Regeneration replaces direct edits to the HTML files. The canonical domain used for metadata and the sitemap is `https://www.tapnoir.com/`. Change the `domain` constant in the generator if the public domain changes.
 
 ## Quote requests
 
-While `quoteEndpoint` in `app.js` is empty, visitors can validate, edit, and copy requests on their device. The site sends no form data. Once a submission service is available, set the endpoint to the approved HTTPS URL and run the staging command again.
+While `quoteEndpoint` in `app.js` is empty, visitors can validate, edit, and copy requests on their device. The site sends no form data. Once a submission service is available, set the endpoint to the approved HTTPS URL, then commit and push.
 
 The client will POST JSON with the fields `product`, `quantity`, `name`, `email`, `phone`, `zip`, `company`, and `details` as strings. Product pages preset `product` and take `quantity` from the selected quantity tier. Product values are `classic`, `metal`, `google`, `mix`, and `unsure`. Validate the fields server-side and return a 2xx response only after accepting the request. Test a successful submission and a failed submission before public launch.
 
