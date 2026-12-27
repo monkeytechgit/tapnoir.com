@@ -1,147 +1,155 @@
 {
  "page:blog/category/business-cards.html": {
-  "hash": "55d6cd37e6ee982a",
-  "date": "2026-12-23"
+  "hash": "1b655880563f9a28",
+  "date": "2026-12-26"
  },
  "page:blog/category/google-reviews.html": {
-  "hash": "2847b3d0e7edc6cf",
-  "date": "2026-12-23"
+  "hash": "18c5311a9ac4767c",
+  "date": "2026-12-26"
  },
  "page:blog/category/industry-guides.html": {
-  "hash": "7405544354cc7202",
-  "date": "2026-12-23"
+  "hash": "0f930771dade783f",
+  "date": "2026-12-26"
  },
  "page:blog/category/myths-debates.html": {
-  "hash": "eca9f449375463b0",
-  "date": "2026-12-23"
+  "hash": "063d92067c1bdbcd",
+  "date": "2026-12-26"
  },
  "page:blog/category/networking-sales.html": {
-  "hash": "5ee3d2d846d71221",
-  "date": "2026-12-23"
+  "hash": "c9e6bcf251e62584",
+  "date": "2026-12-26"
  },
  "page:blog/category/nfc-technology.html": {
-  "hash": "63d82cccb7326cde",
-  "date": "2026-12-23"
+  "hash": "a0dd291fe1ede5d1",
+  "date": "2026-12-26"
  },
  "page:blog/category/sustainability.html": {
-  "hash": "960e0fc7e9d07544",
-  "date": "2026-12-23"
+  "hash": "96d02b688e1fbdca",
+  "date": "2026-12-26"
  },
  "page:blog/index.html": {
-  "hash": "8a4bade2a08ee459",
-  "date": "2026-12-23"
+  "hash": "b967baa32d7932e8",
+  "date": "2026-12-26"
  },
  "page:catalog.html": {
-  "hash": "6b141db1aa006ceb",
-  "date": "2026-12-23"
+  "hash": "5e49eafdd49a7888",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/guias-por-industria.html": {
-  "hash": "6f4a2a4a905f0f76",
-  "date": "2026-12-23"
+  "hash": "61db7e5763f739b6",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/mitos-y-debates.html": {
-  "hash": "595d6dd4fbeb4bd5",
-  "date": "2026-12-23"
+  "hash": "f4eb79630777ce36",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/networking-y-ventas.html": {
-  "hash": "998ca918ec475368",
-  "date": "2026-12-23"
+  "hash": "6c8f615ddc30e6a8",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/resenas-de-google.html": {
-  "hash": "9ec7a35a0efa748d",
-  "date": "2026-12-23"
+  "hash": "93ef1d84350ccfc4",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/sostenibilidad.html": {
-  "hash": "3542c4ada19fa4e6",
-  "date": "2026-12-23"
+  "hash": "086d207dce8b898d",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/tarjetas-de-presentacion.html": {
-  "hash": "d51829621910b4d5",
-  "date": "2026-12-23"
+  "hash": "7c6ecb69169847fd",
+  "date": "2026-12-26"
  },
  "page:es/blog/categoria/tecnologia-nfc.html": {
-  "hash": "3e09436dce5d2280",
-  "date": "2026-12-23"
+  "hash": "81da98759cf3745f",
+  "date": "2026-12-26"
  },
  "page:es/blog/index.html": {
-  "hash": "6bd208c27838bde4",
-  "date": "2026-12-23"
+  "hash": "505d98863763fe27",
+  "date": "2026-12-26"
  },
  "page:es/catalogo.html": {
-  "hash": "050e306b0ca9acc9",
-  "date": "2026-12-23"
+  "hash": "74de70307a56a8ed",
+  "date": "2026-12-26"
  },
  "page:es/como-funciona.html": {
-  "hash": "e1bb3457f933ac59",
-  "date": "2026-12-23"
+  "hash": "3c6a323cced68f8a",
+  "date": "2026-12-26"
+ },
+ "page:es/compra-exitosa.html": {
+  "hash": "5039b15287c8e8b5",
+  "date": "2026-12-26"
  },
  "page:es/equipos.html": {
-  "hash": "69db31209581f22d",
-  "date": "2026-12-23"
+  "hash": "8211b5d4a286444a",
+  "date": "2026-12-26"
  },
  "page:es/index.html": {
-  "hash": "1fc753951fad3c29",
-  "date": "2026-12-23"
+  "hash": "0fd2c4577385524d",
+  "date": "2026-12-26"
  },
  "page:es/plataforma.html": {
-  "hash": "f0d4d116a0aa9c34",
-  "date": "2026-12-23"
+  "hash": "fdc305ea4cd72d50",
+  "date": "2026-12-26"
  },
  "page:es/preguntas-frecuentes.html": {
-  "hash": "217155ba9917b2db",
-  "date": "2026-12-23"
+  "hash": "4ee31b65edd42153",
+  "date": "2026-12-26"
  },
  "page:es/resenas-google.html": {
-  "hash": "1ea2950841bbc47f",
-  "date": "2026-12-23"
+  "hash": "208e07c3f5731bf2",
+  "date": "2026-12-26"
  },
  "page:es/tarjeta-de-presentacion-nfc.html": {
-  "hash": "1d9a0d0966092ac3",
-  "date": "2026-12-23"
+  "hash": "81fd6afd958f316e",
+  "date": "2026-12-26"
  },
  "page:es/tarjeta-nfc-metalica.html": {
-  "hash": "e60e15e40c3799ac",
-  "date": "2026-12-23"
+  "hash": "ce31eae22e623a54",
+  "date": "2026-12-26"
  },
  "page:es/tarjeta-resenas-google.html": {
-  "hash": "b50c715cc85e1cb5",
-  "date": "2026-12-23"
+  "hash": "c429ed6e914d18fe",
+  "date": "2026-12-26"
  },
  "page:faq.html": {
-  "hash": "72809eb72d791948",
-  "date": "2026-12-23"
+  "hash": "f3ea9f92689d35ed",
+  "date": "2026-12-26"
  },
  "page:google-review-card.html": {
-  "hash": "459afb09e9516398",
-  "date": "2026-12-23"
+  "hash": "e9eb410b5b05461f",
+  "date": "2026-12-26"
  },
  "page:how-it-works.html": {
-  "hash": "f5738fdb9ba6e9b9",
-  "date": "2026-12-23"
+  "hash": "4924831027db6e5c",
+  "date": "2026-12-26"
  },
  "page:index.html": {
-  "hash": "db3260bc153bb23b",
-  "date": "2026-12-23"
+  "hash": "af26b0247bdd1721",
+  "date": "2026-12-26"
  },
  "page:metal-business-card.html": {
-  "hash": "c684fa7356a4a169",
-  "date": "2026-12-23"
+  "hash": "759a3c2b751d6c0b",
+  "date": "2026-12-26"
  },
  "page:nfc-business-card.html": {
-  "hash": "afab13d2d375170b",
-  "date": "2026-12-23"
+  "hash": "5fe0a8cf1fb1e397",
+  "date": "2026-12-26"
+ },
+ "page:order-confirmed.html": {
+  "hash": "863fe10177728af9",
+  "date": "2026-12-26"
  },
  "page:platform.html": {
-  "hash": "9db811cf4c64e5df",
-  "date": "2026-12-23"
+  "hash": "41d654929cc68773",
+  "date": "2026-12-26"
  },
  "page:reviews.html": {
-  "hash": "4a07d6c9f9c1cac0",
-  "date": "2026-12-23"
+  "hash": "271e22d0489993ac",
+  "date": "2026-12-26"
  },
  "page:teams.html": {
-  "hash": "22046f1f82ee9132",
-  "date": "2026-12-23"
+  "hash": "df2f2d889be6a757",
+  "date": "2026-12-26"
  },
  "src:content/blog/en/card-etiquette.md": {
   "hash": "721e0707c75247a9",
@@ -464,20 +472,20 @@
   "date": "2026-03-15"
  },
  "src:content/blog/es/card-etiquette.md": {
-  "hash": "90a1064ef94aac29",
-  "date": "2026-04-08"
+  "hash": "3317acfb1ba21ac9",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/card-history.md": {
-  "hash": "42efc26da65f4cab",
-  "date": "2026-04-04"
+  "hash": "1ff525b9c3858e76",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/card-mistakes.md": {
-  "hash": "e1aa80c17d1676f0",
-  "date": "2026-04-24"
+  "hash": "f8904bef7f692f82",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/card-size.md": {
-  "hash": "aaaa2fe4857eec1a",
-  "date": "2026-03-23"
+  "hash": "9f6b1c61e354c4f9",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/cards-thrown-away.md": {
   "hash": "bb16b7eed2539d3c",
@@ -504,16 +512,16 @@
   "date": "2026-07-17"
  },
  "src:content/blog/es/create-digital-card.md": {
-  "hash": "990ec216345a537c",
-  "date": "2026-03-11"
+  "hash": "d9f0bbc17d22e533",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/design-tips.md": {
-  "hash": "8c0e7f281064d5d3",
-  "date": "2026-03-19"
+  "hash": "754c6db61a8b5cb1",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/digital-business-card.md": {
-  "hash": "34607aa70fc3436b",
-  "date": "2026-03-07"
+  "hash": "ef2ead08e84d2ddb",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/digital-greener.md": {
   "hash": "03a8945ae1258c31",
@@ -588,24 +596,24 @@
   "date": "2026-05-10"
  },
  "src:content/blog/es/metal-nfc.md": {
-  "hash": "10a4cd9ca8b7ab3a",
-  "date": "2026-02-23"
+  "hash": "4fcc299da6ed5dea",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/metal-pretentious.md": {
   "hash": "e78e6b5b61a55944",
   "date": "2026-10-09"
  },
  "src:content/blog/es/metal-worth-it.md": {
-  "hash": "85ed5f49a53cabc1",
-  "date": "2026-03-27"
+  "hash": "592323e92c131bb8",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/more-reviews.md": {
   "hash": "6e3ae5a79a56ee98",
   "date": "2026-08-02"
  },
  "src:content/blog/es/ndef.md": {
-  "hash": "d93af031bda6c528",
-  "date": "2026-02-03"
+  "hash": "6526a661b2ccef8e",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/negative-reviews.md": {
   "hash": "dd2020dcef24e82b",
@@ -616,28 +624,28 @@
   "date": "2026-07-05"
  },
  "src:content/blog/es/nfc-business-card.md": {
-  "hash": "f0e88d3bd677f38e",
-  "date": "2026-03-03"
+  "hash": "03630b0b9c2c67cf",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-chip.md": {
-  "hash": "113bca6933a350d0",
-  "date": "2026-01-10"
+  "hash": "707190824852cf4f",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-history.md": {
-  "hash": "9299243c61055efd",
-  "date": "2026-02-07"
+  "hash": "7e416c56ee341100",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-lifespan.md": {
-  "hash": "79fb933ef416f93e",
-  "date": "2026-02-19"
+  "hash": "2d04af6078530017",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-phones.md": {
-  "hash": "e11bd2dd7333d6c9",
-  "date": "2026-01-30"
+  "hash": "3c02695cbc1c948b",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-range.md": {
-  "hash": "f5ff01cbdb846cd7",
-  "date": "2026-02-11"
+  "hash": "9a472393e46c597f",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-tag-types.md": {
   "hash": "47b4d7803552a2fc",
@@ -648,28 +656,28 @@
   "date": "2026-10-05"
  },
  "src:content/blog/es/nfc-uses.md": {
-  "hash": "75523c2bf5badba0",
-  "date": "2026-02-27"
+  "hash": "d2aefc80496ac02c",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-vs-bluetooth.md": {
-  "hash": "1e02b66a17ef4739",
-  "date": "2026-01-18"
+  "hash": "a309aaed68465eb3",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-vs-qr.md": {
-  "hash": "cdeedc21f1eaa47c",
-  "date": "2026-02-15"
+  "hash": "93a420dddaecab12",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/nfc-vs-rfid.md": {
-  "hash": "2a91deadfb16ef63",
-  "date": "2026-01-14"
+  "hash": "b302910c3248a7a4",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/onboarding-cards.md": {
   "hash": "5ff2f7073d86af7d",
   "date": "2026-07-13"
  },
  "src:content/blog/es/paper-cost.md": {
-  "hash": "21de7b39d820f611",
-  "date": "2026-04-28"
+  "hash": "b3d462f17d3fbbd3",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/paper-dead.md": {
   "hash": "9bf3995bdc3183db",
@@ -700,12 +708,12 @@
   "date": "2026-05-26"
  },
  "src:content/blog/es/profile-best-practices.md": {
-  "hash": "1843c50cd765f093",
-  "date": "2026-04-20"
+  "hash": "a3d6470a494b2e6f",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/pvc-vs-metal.md": {
-  "hash": "08e5c834ae5593f4",
-  "date": "2026-03-31"
+  "hash": "8c92f7d2f3e6cd36",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/quishing.md": {
   "hash": "63701093f2c77eb1",
@@ -748,16 +756,16 @@
   "date": "2026-08-30"
  },
  "src:content/blog/es/share-without-app.md": {
-  "hash": "3a45b60c51f29d6a",
-  "date": "2026-04-12"
+  "hash": "fbf9529ed90dfbf0",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/startups.md": {
   "hash": "da803b7e8fe959e3",
   "date": "2026-11-10"
  },
  "src:content/blog/es/subscriptions.md": {
-  "hash": "bb11818b51304a40",
-  "date": "2026-10-13"
+  "hash": "54e4bc8566da0a2d",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/sustainable-branding.md": {
   "hash": "6f92b89997561215",
@@ -772,15 +780,15 @@
   "date": "2026-01-26"
  },
  "src:content/blog/es/vcard.md": {
-  "hash": "5a8be0750a05d679",
-  "date": "2026-04-16"
+  "hash": "0c6d0263374ab50c",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/what-is-nfc.md": {
-  "hash": "0f9dddd4e30289e1",
-  "date": "2026-01-06"
+  "hash": "13e4c6146949c4d4",
+  "date": "2026-12-26"
  },
  "src:content/blog/es/what-to-put.md": {
-  "hash": "9581928b90a139ef",
-  "date": "2026-03-15"
+  "hash": "ae3f9ba4121d2f47",
+  "date": "2026-12-26"
  }
 }

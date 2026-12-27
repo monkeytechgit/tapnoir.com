@@ -8,8 +8,12 @@ import en from './content/en.mjs'
 import es from './content/es.mjs'
 import { posts, categories } from './blog/posts.mjs'
 import { parseArticle, slugify } from './markdown.mjs'
+import { shop, markets, unitPrice, fromPrice, money } from './content/shop.mjs'
 
 const domain = 'https://www.tapnoir.com/'
+// Supabase: the quote form and the store use the publishable key (meant for browsers).
+const supabaseUrl = 'https://ejhkjyofrazyxtxkohfo.supabase.co'
+const supabaseKey = 'sb_publishable_ribBhkoG7aMUFCYPdTz31A_771e34uJ'
 const brand = 'images/TapNoir-logo-fondo-blanco.png'
 const favicon = 'images/TapNoir-icono-512.png'
 // Local calendar date (the build machine's time zone), not UTC.
@@ -51,6 +55,9 @@ const paths = {
   qr: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v3h-2v4M21 14v2m-3 5h3v-2"/>',
   star: '<path d="m12 2 3.1 6.6 7.1.9-5.3 5 1.4 7.2L12 18l-6.3 3.7 1.4-7.2-5.3-5 7.1-.9z"/>',
   check: '<path d="m4 13 5 5L20 6"/>',
+  bag: '<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  upload: '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   truck: '<path d="M1.5 5h12v10.5h-12zM13.5 8.5h4l3.5 4v3h-7.5"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
   bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   shield: '<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
@@ -104,7 +111,11 @@ function kit(L) {
   const link = (href,label,cls='text-link') => `<a class="${cls}" href="${href}">${label}</a>`
   const tour = `<button class="play-button" data-tour type="button">${icon('play')}${L.ui.tour}</button>`
   const devices = `<p class="devices">${icon('apple')}${icon('android')}<span>${L.ui.devices}</span></p>`
-  return {L, lang, count, P, loc, src, cards, stars, rating, btn, link, tour, devices}
+  // Store: prices for this language's market (mx for Spanish, us for English).
+  const market = L.market
+  const price = n => money(n, market)
+  const cur = markets[market].currency
+  return {L, lang, count, P, loc, src, cards, stars, rating, btn, link, tour, devices, market, price, cur}
 }
 
 const dims = url => url.includes('google-nfc2') ? [1800,1800]
@@ -146,7 +157,7 @@ function header(k, key, alt) {
         <a class="lang-mobile" href="${alt}" hreflang="${LANGS[other].hreflang}" lang="${other}">${icon('globe')}${L.ui.switchLang}</a>
       </nav>
       <a class="lang-switch" href="${alt}" hreflang="${LANGS[other].hreflang}" lang="${other}" title="${L.ui.switchLabel}" aria-label="${L.ui.switchLabel}">${icon('globe')}<span>${other.toUpperCase()}</span></a>
-      ${k.btn(L.ui.quote,'','nav-quote')}
+      <button class="cart-button" type="button" data-cart-open aria-label="${L.shop.openCart}">${icon('bag')}<span class="cart-count" data-cart-count hidden>0</span></button>
       <button class="menu-toggle" aria-label="${L.ui.openNav}" data-open="${L.ui.openNav}" data-close="${L.ui.closeNav}" aria-controls="navigation" aria-expanded="false">${icon('menu')}${icon('close')}</button>
     </div>
   </header>`
@@ -190,6 +201,7 @@ function dialogs(k) {
         <label>${L.ui.qZip} ${opt}<input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" pattern="\\d{5}(-\\d{4})?" placeholder="${L.ui.qZipPh}"></label>
         <label class="wide">${L.ui.qCompany} ${opt}<input name="company" autocomplete="organization" maxlength="130"></label>
         <label class="wide">${L.ui.qDetails} ${opt}<textarea name="details" rows="3" maxlength="1500" placeholder="${L.ui.qDetailsPh}"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <button type="submit" class="button">${L.ui.qReview}</button>
     </form>
@@ -214,7 +226,42 @@ function dialogs(k) {
       <div class="progress">${L.ui.tourSteps.map(([t],i)=>`<button type="button" aria-label="${L.ui.step(i+1,t)}"></button>`).join('')}</div>
       <button type="button" class="button next">${L.ui.next}</button>
     </div>
-  </dialog>`
+  </dialog>
+  ${cartDrawer(k)}`
+}
+
+// Cart drawer and the store data app.js needs (prices here are for display; the server decides the charge).
+function cartDrawer(k) {
+  const {L, cards, market} = k
+  const S = L.shop
+  const data = {
+    market, currency: markets[market].currency, locale: markets[market].locale, cents: markets[market].cents,
+    api: supabaseUrl + '/functions/v1/checkout-tapnoir', key: supabaseKey,
+    catalog: '/' + k.P('catalog'),
+    products: Object.fromEntries(cards.map(c => [c.id, {product: shop[c.id].product, name: c.name, img: '/' + c.img, page: '/' + c.file,
+      max: shop[c.id].max, compare: shop[c.id].compare[market], tiers: shop[c.id].tiers[market]}])),
+    t: S.js
+  }
+  return `<dialog class="cart-drawer" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">${S.cart}</h2>
+      <button class="close" type="button" data-close aria-label="${S.closeCart}">${icon('close')}</button>
+    </div>
+    <div class="cart-body" data-cart-body>
+      <div class="cart-empty" data-cart-empty>${icon('bag')}<p>${S.empty}</p><a class="button" href="${k.P('catalog')}">${S.browse}</a></div>
+      <ul class="cart-lines" data-cart-lines></ul>
+    </div>
+    <div class="cart-foot" data-cart-foot hidden>
+      <div class="cart-row"><span>${S.subtotal}</span><b data-cart-subtotal></b></div>
+      <div class="cart-row cart-save" data-cart-save-row hidden><span>${S.saved}</span><b data-cart-save></b></div>
+      <div class="cart-row"><span>${S.shipping}</span><b>${S.shippingValue}</b></div>
+      <div class="cart-row cart-total"><span>${S.total}</span><b data-cart-total></b></div>
+      <p class="cart-notice" data-cart-notice role="alert" hidden></p>
+      <button class="button cart-pay" type="button" data-checkout>${icon('lock')}<span>${S.pay}</span></button>
+      <p class="cart-fine">${S.fine}</p>
+    </div>
+  </dialog>
+  <script type="application/json" id="shop-data">${JSON.stringify(data).replaceAll('</','<\\/')}</script>`
 }
 
 // ---------- Page writer ----------
@@ -224,11 +271,11 @@ function alternatesFor(key, lang) {
   const entry = registry.get(key)
   return entry || {}
 }
-function page(k, key, {path, name, title, desc, content, image, schema=[], crumbs=null, pageType='WebPage', ogType='website', preload='', imageAlt='', after='', images=[], altPath, published='', modified=''}) {
+function page(k, key, {path, name, title, desc, content, image, schema=[], crumbs=null, pageType='WebPage', ogType='website', preload='', imageAlt='', after='', images=[], altPath, published='', modified='', noindex=false}) {
   const {L} = k
   const url = urlOf(path)
   const imageUrl = /^https?:/.test(image) ? image : domain + image
-  const org = {'@type':'Organization','@id':domain+'#organization',name:'TapNoir',url:domain,logo:{'@type':'ImageObject',url:domain+brand,width:3664,height:884},description:L.org.description,areaServed:'US'}
+  const org = {'@type':'Organization','@id':domain+'#organization',name:'TapNoir',url:domain,logo:{'@type':'ImageObject',url:domain+brand,width:3664,height:884},description:L.org.description,areaServed:['US','MX']}
   const site = {'@type':'WebSite','@id':domain+'#website',url:domain,name:'TapNoir',publisher:{'@id':org['@id']},inLanguage:['en-US','es']}
   const crumbList = crumbs || [[L.ui.home,urlOf(L.paths.home)],[name,url]]
   const webpage = {'@type':pageType,'@id':url+'#webpage',name:title,description:desc,url,inLanguage:L.htmlLang,isPartOf:{'@id':site['@id']},
@@ -253,9 +300,9 @@ function page(k, key, {path, name, title, desc, content, image, schema=[], crumb
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(desc)}">
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="robots" content="${noindex?'noindex,follow':'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'}">
   <meta name="author" content="TapNoir">
-  <meta name="geo.region" content="US">
+  <meta name="geo.region" content="${L.geo}">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#0b0b0c">
   <link rel="canonical" href="${url}">
@@ -319,7 +366,7 @@ function page(k, key, {path, name, title, desc, content, image, schema=[], crumb
   const pageImages = [...new Set([image,...(listing?[]:images),...ownImages].filter(i=>i && !/^https?:/.test(i) && !/logo|icono|favicon/i.test(i)))]
   const lastmod = modified || stamp(`page:${path}`, html)
   const entry = registry.get(key) || {}
-  entry[k.lang] = {path,url,images:pageImages,lastmod,section,key}
+  entry[k.lang] = {path,url,images:pageImages,lastmod,section,key,noindex}
   registry.set(key,entry)
 }
 function resolveKey(k, a, b) {
@@ -347,6 +394,7 @@ const productCard = (k,c,h=3,eager=false) => `<article class="pcard">
         <div class="pcard-body">
           <h${h}><a href="${c.file}">${c.name}</a></h${h}>
           ${k.rating(c)}
+          <p class="pcard-price"><span>${k.L.shop.from}</span> <b>${k.price(fromPrice(c.id,k.market))}</b> <small>${k.cur}</small> <s aria-label="${k.L.shop.regular}">${k.price(shop[c.id].compare[k.market])}</s></p>
           <p>${c.card}</p>
           <a class="button pill" href="${c.file}" aria-label="${esc(k.L.ui.viewProductLabel(c.name))}">${k.L.ui.viewProduct}${icon('arrow')}</a>
         </div>
@@ -428,6 +476,93 @@ const crumbsNav = (k,items) => `<nav class="crumbs wrap" aria-label="${k.L.ui.br
   </ol></nav>`
 
 // ---------- Site pages ----------
+// Purchase box on product pages. app.js reads data-buy and keeps price, tier and total in sync.
+function buyBox(k, card) {
+  const {L, market, price, cur} = k
+  const S = L.shop, item = shop[card.id], tiers = item.tiers[market], compare = item.compare[market]
+  const pct = p => Math.round((1 - p / compare) * 100)
+  const ranges = tiers.map(([min, p], i) => ({min, p, max: tiers[i + 1] ? tiers[i + 1][0] - 1 : item.max}))
+  const team = item.max < 10
+  return `<div class="buybox" data-buy="${card.id}">
+        <div class="price-row">
+          <b class="price" data-price>${price(ranges[0].p)}</b><span class="price-note" data-price-note>${cur}</span>
+          <s class="price-compare" aria-label="${S.regular}">${price(compare)}</s><span class="price-save" data-save>${S.save(pct(ranges[0].p))}</span>
+        </div>
+        <fieldset class="tiers">
+          <legend>${S.choosePack}</legend>
+          <div class="tier-grid${team ? '' : ' four'}">${ranges.map((r, i) => `
+            <label class="tier${r.min === 2 ? ' rec' : ''}">
+              <input type="radio" name="tier-${card.id}" value="${r.min}"${i ? '' : ' checked'}>
+              ${r.min === 2 ? `<span class="tag">${S.recommended}</span>` : ''}
+              <span class="tier-name">${S.tier(r.min, r.max)}</span>
+              <span class="tier-price"><b>${price(r.p)}</b>${r.min > 1 ? ` ${S.each}` : ''}</span>
+              ${r.p < compare ? `<span class="tier-save">${S.save(pct(r.p))}</span>` : ''}
+            </label>`).join('')}${team ? `
+            <button class="tier team" type="button" data-quote="${card.id}" data-qty="10">
+              <span class="tier-name">${S.teamTier}</span>
+              <span class="tier-price">${S.teamNote}</span>
+              <span class="tier-save">${L.ui.quote}${icon('arrow')}</span>
+            </button>` : ''}
+          </div>
+          ${team ? '' : `<button class="link big-quote" type="button" data-quote="${card.id}" data-qty="${item.max + 1}">${S.bigQuote(item.max)}</button>`}
+        </fieldset>
+        <div class="qty-row">
+          <span class="qty-label" id="qty-${card.id}">${S.qty}</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="−1" disabled>−</button>
+            <input type="number" inputmode="numeric" min="1" max="${item.max}" value="1" data-qty aria-labelledby="qty-${card.id}">
+            <button type="button" data-step="1" aria-label="+1">+</button>
+          </div>
+          <p class="qty-total">${S.total} <b data-total>${price(ranges[0].p)}</b> <small>${cur}</small></p>
+        </div>
+        <div class="upload">
+          <label class="upload-pick">
+            <input type="file" data-logo accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.ai,.eps,image/png,image/jpeg,image/webp,image/gif,image/svg+xml,application/pdf,application/postscript">
+            ${icon('upload')}<span class="upload-text"><b data-logo-name>${S.uploadTitle}</b><small>${S.uploadHint}</small></span>
+          </label>
+          <button class="link upload-clear" type="button" data-logo-clear hidden>${S.uploadRemove}</button>
+        </div>${card.id === 'google' ? `
+        <label class="review-field"><span>${S.reviewLabel} <small>${S.optional}</small></span>
+          <input type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…" data-review>
+          <small>${S.reviewHint}</small>
+        </label>` : ''}
+        <p class="buy-error" data-buy-error role="alert" hidden></p>
+        <button class="button buy-button" type="button" data-add>${icon('bag')}${S.addToCart}</button>
+        <p class="buy-secure">${icon('lock')}${S.secure} <span aria-hidden="true">·</span> ${S.shipLine}</p>
+      </div>`
+}
+
+// Product offers for Google: price range, currency, stock and free shipping to this market's country.
+function productOffers(k, card, url) {
+  const m = markets[k.market], prices = shop[card.id].tiers[k.market].map(([, p]) => p)
+  return {'@type':'AggregateOffer', url, priceCurrency:m.currency, lowPrice:Math.min(...prices).toFixed(2), highPrice:Math.max(...prices).toFixed(2),
+    offerCount:prices.length, availability:'https://schema.org/InStock', itemCondition:'https://schema.org/NewCondition', seller:{'@id':domain+'#organization'},
+    shippingDetails:{'@type':'OfferShippingDetails', shippingRate:{'@type':'MonetaryAmount', value:0, currency:m.currency},
+      shippingDestination:{'@type':'DefinedRegion', addressCountry:m.country}}}
+}
+
+// Order confirmation page (Stripe returns here). Not indexed and not in the sitemap.
+function successPage(k, other) {
+  const {L} = k
+  const S = L.shop.success
+  const content = `<section class="wrap order-done" data-order-success>
+    <div class="order-card">
+      <span class="order-icon" aria-hidden="true">${icon('check')}</span>
+      <div data-state="paid"><h1>${S.paidTitle}</h1><p class="lead">${S.paidCopy}</p></div>
+      <div data-state="pending" hidden><h1>${S.pendingTitle}</h1><p class="lead">${S.pendingCopy}</p></div>
+      <div data-state="open" hidden><h1>${S.openTitle}</h1><p class="lead">${S.openCopy}</p><p><button class="button" type="button" data-cart-open>${S.backToCart}</button></p></div>
+      <p class="order-number" data-order-line hidden>${S.order}: <b data-order-number></b></p>
+      <div class="order-next" data-state-group="done">
+        <h2>${S.next}</h2>
+        <ol>${S.steps.map(([t, p]) => `<li><b>${t}</b><span>${p}</span></li>`).join('')}</ol>
+      </div>
+      <div class="actions">${k.link(k.P('home'), S.keep, 'button outline')}${k.btn(L.ui.quote, '', 'plain')}</div>
+    </div>
+  </section>`
+  page(k, 'success', {path: L.shop.successPath, altPath: other.shop.successPath, name: S.name, title: S.title, desc: S.meta, content,
+    image: k.cards[0].img, noindex: true})
+}
+
 function buildSite(L) {
   const k = kit(L)
   const other = L.lang==='en' ? es : en
@@ -498,10 +633,8 @@ function buildSite(L) {
       <h1>${d.h1}</h1>
       <a class="rating big" href="#reviews">${k.stars(card.rating)}<b>${card.rating}/5</b><span>· ${count(card.reviews)} ${L.ui.customerReviews}</span></a>
       <p class="lead">${d.lead}</p>
-      <div class="buy-actions" id="buy-actions">
-        <button class="button buy-button" type="button" data-quote="${card.id}">${L.ui.quote}${icon('arrow')}</button>
-        ${k.tour}
-      </div>
+      ${buyBox(k,card)}
+      <div class="buy-actions">${k.tour}</div>
       <ul class="checks">${d.highlights.map(([a,b])=>`<li>${icon('check')}<span>${a} <b>${b}</b></span></li>`).join('')}</ul>
       <ul class="trust">
         <li>${icon('truck')}${L.ui.freeShippingUS}</li>
@@ -524,7 +657,7 @@ function buildSite(L) {
           <div class="acc-body"><p>${L.product.shippingText}</p></div>
         </details>
         <details><summary><h2>${L.ui.personalization}</h2><span></span></summary>
-          <div class="acc-body"><p>${L.product.personalizeText}</p>
+          <div class="acc-body"><p>${d.personalize||L.product.personalizeText}</p>
             <ol class="timeline">${L.product.timeline.map(([t,p])=>`<li><b>${t}</b><small>${p}</small></li>`).join('')}</ol>
           </div>
         </details>
@@ -550,10 +683,10 @@ function buildSite(L) {
     ${sectionHead(`<span id="related-title">${L.ui.alsoLike}</span>`)}
     <div class="related-grid">${cards.filter(c=>c!==card).map(c=>productCard(k,c,3)).join('')}</div>
   </section>`
-    const buyBar = `<div class="buy-bar" role="region" aria-label="${L.ui.quickQuote}" inert>
+    const buyBar = `<div class="buy-bar" role="region" aria-label="${L.shop.addToCart}" inert>
     <img src="${card.img}" alt="" width="1300" height="1000" loading="lazy" decoding="async">
-    <div><b>${card.name}</b>${k.rating(card)}</div>
-    <button class="button" type="button" data-quote="${card.id}">${L.ui.getQuote}</button>
+    <div><b>${card.name}</b><p class="buy-bar-price"><span>${L.shop.from}</span> <b>${k.price(fromPrice(card.id,k.market))}</b> <small>${k.cur}</small></p></div>
+    <button class="button" type="button" data-buy-add="${card.id}">${icon('bag')}${L.shop.addToCart}</button>
   </div>`
     const faqTitle = L.ui.faqTitle(isGoogle,card.short)
     const gs = pg.googleSteps
@@ -567,6 +700,7 @@ function buildSite(L) {
       sku:'TN-'+card.id.toUpperCase(),category:isGoogle?L.org.reviewCategory:L.org.productCategory,url,inLanguage:L.htmlLang,
       ...(isGoogle?{}:{material:card.material}),...(card.id==='metal'?{color:L.org.color}:{}),
       aggregateRating:{'@type':'AggregateRating',ratingValue:card.rating,reviewCount:card.reviews,bestRating:'5',worstRating:'1'},
+      offers:productOffers(k,card,url),
       additionalProperty:L.org.props.map(([n,v])=>({'@type':'PropertyValue',name:n,value:v}))}
     page(k,card.id,{path:card.file,altPath:alt(card.id),name:card.name,title:d.title,desc:d.meta,content:hero+content,image:shots[0][0],
       crumbs:[[L.ui.home,urlOf(P('home'))],[L.ui.productsCrumb,urlOf(P('catalog'))],[card.name,url]],
@@ -603,6 +737,7 @@ function buildSite(L) {
   page(k,'faq',{path:P('faq'),altPath:alt('faq'),name:f.name,title:f.title,desc:f.meta,image:cards[0].img,
     content:intro(f.h1,f.lead)+faq(k,Object.keys(L.questions),true)+closing(k)})
 
+  successPage(k, other)
   buildBlog(k)
 }
 
@@ -816,7 +951,7 @@ ${v.images.slice(0,1000).map(img=>`    <image:image><image:loc>${xml(imgUrl(img)
   </url>`.replace(/\n\n/g,'\n')
 const sitemapFiles = []
 for (const lang of Object.keys(LANGS)) for (const section of ['pages','blog']) {
-  const rows = entries.filter(e=>e[lang]?.section===section).map(e=>({entry:e,v:e[lang]}))
+  const rows = entries.filter(e=>e[lang]?.section===section && !e[lang].noindex).map(e=>({entry:e,v:e[lang]}))
   if (!rows.length) continue
   rows.sort((a,b)=> section==='pages' ? rank(a.v)-rank(b.v)
     : blogWeight(a.v)-blogWeight(b.v) || b.v.lastmod.localeCompare(a.v.lastmod) || a.v.url.localeCompare(b.v.url))

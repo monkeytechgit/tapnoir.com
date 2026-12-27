@@ -75,7 +75,7 @@ Las empresas usan tarjetas digitales para mantener a todo su personal dentro de 
 
 Una tarjeta de presentación digital es la versión moderna y siempre actualizada de tus datos de contacto. Para que funcione en persona, combínala con una tarjeta NFC física y un código QR, y compartirla tomará un solo toque.
 
-Empieza con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), ambas con perfil digital, captación de prospectos y analíticas incluidas, sin mensualidades y con envío gratis en todo EE. UU.
+Empieza con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), ambas con perfil digital, captación de prospectos y analíticas incluidas, sin mensualidades y con envío gratis a todo México.
 ---faq
 Q: ¿Cuál es la diferencia entre una tarjeta digital y una tarjeta NFC?
 A: La tarjeta digital es el perfil en línea. La tarjeta NFC es una tarjeta física con un chip que abre ese perfil al tocarla con un celular.

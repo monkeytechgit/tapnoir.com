@@ -79,7 +79,7 @@ Cuando compartes tus datos, estás frente a frente. Un alcance de 4 cm no es una
 
 El NFC funciona a unos 4 cm porque así fue diseñado. Ese corto alcance hace que tocar sea intencional y privado. Aprovéchalo con una tarjeta bien hecha, el punto de toque correcto y un código QR de respaldo.
 
-Comprueba la diferencia que hace una buena antena con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google), todas probadas antes del envío y con envío gratis en todo EE. UU.
+Comprueba la diferencia que hace una buena antena con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google), todas probadas antes del envío y con envío gratis a todo México.
 ---faq
 Q: ¿Cuál es el alcance máximo del NFC?
 A: En el uso real, el NFC funciona hasta unos 4 cm. Las normas permiten hasta unos 10 cm en condiciones ideales, pero los celulares y las etiquetas pequeñas casi nunca llegan.

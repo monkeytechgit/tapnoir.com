@@ -1,0 +1,11 @@
+# TapNoir uses the same Supabase project as TapLoop and HolaTap (quote_requests, orders…).
+# Every TapNoir row has platform = 'tapnoir'.
+project_id = "ejhkjyofrazyxtxkohfo"
+
+# Stripe does not send a Supabase JWT: the webhook signature is the security.
+[functions.stripe-webhook-tapnoir]
+verify_jwt = false
+
+# Store: the site's publishable key is not a JWT; the function validates everything it receives.
+[functions.checkout-tapnoir]
+verify_jwt = false

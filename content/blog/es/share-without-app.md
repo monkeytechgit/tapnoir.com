@@ -89,7 +89,7 @@ Compartir tus datos es solo la mitad del networking. Tu perfil digital puede inc
 
 No necesitas una app para compartir tu información de contacto. Una tarjeta de presentación NFC con código QR es la forma más rápida y universal de hacerlo en persona, y un perfil editable mantiene tu información actualizada en todos lados.
 
-Empieza a compartir con un toque con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). El acceso a la plataforma está incluido sin mensualidades y el envío es gratis en todo EE. UU.
+Empieza a compartir con un toque con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). El acceso a la plataforma está incluido sin mensualidades y el envío es gratis a todo México.
 ---faq
 Q: ¿Cómo comparto mi contacto entre iPhone y Android?
 A: Una tarjeta de presentación NFC o un código QR funciona en ambas plataformas. NameDrop y AirDrop solo funcionan entre dispositivos Apple.

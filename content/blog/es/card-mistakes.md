@@ -83,7 +83,7 @@ El error más grande ocurre después del intercambio: nunca dar seguimiento. **S
 
 La mayoría de los errores en tarjetas de presentación vienen del papel estático: la información envejece, el espacio se acaba y no hay forma de medir resultados. Una tarjeta NFC vinculada a un perfil enfocado y editable corrige casi todos a la vez.
 
-Cámbiate a una tarjeta que siempre está al día: la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), con prueba de diseño gratis y envío gratis en todo EE. UU.
+Cámbiate a una tarjeta que siempre está al día: la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), con prueba de diseño gratis y envío gratis a todo México.
 ---faq
 Q: ¿Cuál es el peor error en una tarjeta de presentación?
 A: Los datos de contacto desactualizados. Se ven poco profesionales y hacen que pierdas conexiones. Un perfil digital editable lo resuelve.

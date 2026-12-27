@@ -78,7 +78,7 @@ Las tarjetas metálicas TapNoir tienen un **acabado negro mate con grabado gris 
 
 Sí, el NFC funciona en tarjetas de presentación metálicas, siempre que la tarjeta esté hecha para ello. Una tarjeta metálica bien diseñada combina el peso y la presencia del metal con la comodidad de un toque, y un código QR asegura que funcione para todos.
 
-Mira la [tarjeta NFC metálica](@metal) o compárala con la ligera [tarjeta de presentación NFC de PVC](@classic). Ambas con envío gratis en todo EE. UU.
+Mira la [tarjeta NFC metálica](@metal) o compárala con la ligera [tarjeta de presentación NFC de PVC](@classic). Ambas con envío gratis a todo México.
 ---faq
 Q: ¿Por qué los stickers NFC comunes no funcionan sobre metal?
 A: El metal absorbe y distorsiona el campo magnético que usa el NFC. Las etiquetas para metal incluyen una capa de ferrita que redirige el campo para que el chip reciba energía.

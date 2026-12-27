@@ -79,7 +79,7 @@ El NFC Forum sigue ampliando el estándar, con conexiones capaces de cargar disp
 
 El NFC tardó unas dos décadas en pasar de norma a hábito. Ahora que casi todos los celulares leen etiquetas automáticamente, es la forma más rápida de llevar información del mundo físico a una pantalla, incluidos tus datos de contacto.
 
-Sé parte del siguiente capítulo con una [tarjeta de presentación NFC de PVC](@classic) o una [tarjeta NFC metálica](@metal), cada una con perfil digital editable y envío gratis en todo EE. UU.
+Sé parte del siguiente capítulo con una [tarjeta de presentación NFC de PVC](@classic) o una [tarjeta NFC metálica](@metal), cada una con perfil digital editable y envío gratis a todo México.
 ---faq
 Q: ¿Quién inventó el NFC?
 A: El NFC fue desarrollado por Sony y Philips (hoy NXP Semiconductors) a partir de 2002. Se estandarizó como ISO/IEC 18092 en 2003.

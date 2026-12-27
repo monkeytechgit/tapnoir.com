@@ -80,7 +80,7 @@ No. En iPhone XS y posteriores y en los Android con NFC, leer un enlace desde un
 
 Casi todos los smartphones que se usan hoy en EE. UU. pueden leer NFC, y los pocos que no pueden escanean un código QR. Esa combinación convierte a las tarjetas de presentación NFC en una de las formas más universales de compartir tus datos.
 
-Todas las tarjetas TapNoir incluyen NFC y código QR. Explora la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o compara todo en nuestro [catálogo](@catalog). Envío gratis en todo EE. UU.
+Todas las tarjetas TapNoir incluyen NFC y código QR. Explora la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o compara todo en nuestro [catálogo](@catalog). Envío gratis a todo México.
 ---faq
 Q: ¿Todos los iPhone tienen NFC?
 A: Desde el iPhone 6 tienen NFC para Apple Pay, pero solo del iPhone 7 en adelante pueden leer etiquetas NFC. Del iPhone XS en adelante las leen automáticamente sin abrir ninguna app.

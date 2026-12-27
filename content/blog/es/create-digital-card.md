@@ -92,7 +92,7 @@ La mayor ventaja de una tarjeta digital es que puedes actualizarla. Revisa tu pe
 
 Una gran tarjeta de presentación digital es clara, enfocada y fácil de usar. Elige una plataforma con captación de prospectos y analíticas, mantén tu perfil conciso y vincúlalo a una tarjeta NFC para que compartir tome un solo toque.
 
-¿Listo para crear la tuya? Elige la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). Tu perfil digital y el acceso a la plataforma están incluidos, sin mensualidades y con envío gratis en todo EE. UU.
+¿Listo para crear la tuya? Elige la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). Tu perfil digital y el acceso a la plataforma están incluidos, sin mensualidades y con envío gratis a todo México.
 ---faq
 Q: ¿Cuánto tiempo toma crear una tarjeta de presentación digital?
 A: La mayoría de las personas crea un perfil completo en 15 a 30 minutos si ya tiene lista su foto, sus datos y sus enlaces.

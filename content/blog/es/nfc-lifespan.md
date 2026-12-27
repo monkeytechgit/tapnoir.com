@@ -78,7 +78,7 @@ Las tarjetas de PVC son flexibles, ligeras y resistentes para el uso diario. Las
 
 El chip de una tarjeta NFC puede durar más que tus próximos puestos de trabajo. Protege la antena de dobleces fuertes y perforaciones, y tu tarjeta seguirá funcionando durante años, mientras tu perfil se mantiene actualizado todo el tiempo.
 
-Elige la durabilidad que va con tu estilo: la ligera [tarjeta de presentación NFC de PVC](@classic) o la rígida [tarjeta NFC metálica](@metal) negro mate. Ambas se prueban antes del envío y llegan gratis a todo EE. UU.
+Elige la durabilidad que va con tu estilo: la ligera [tarjeta de presentación NFC de PVC](@classic) o la rígida [tarjeta NFC metálica](@metal) negro mate. Ambas se prueban antes del envío y llegan gratis a todo México.
 ---faq
 Q: ¿Las tarjetas NFC se desgastan de tanto tocarlas?
 A: No. Tocar solo lee el chip, y la lectura no desgasta la memoria. Los chips están garantizados para unos 10 años de retención de datos.

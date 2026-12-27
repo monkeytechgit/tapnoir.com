@@ -1,7 +1,7 @@
 // English (U.S.) copy for every page. Keys must match tools/content/es.mjs.
 // Image values are product image names (images/productos/<name>.webp) or paths starting with assets/ or images/.
 export default {
-  lang:'en', htmlLang:'en-US', hreflang:'en-US', ogLocale:'en_US', numberLocale:'en-US',
+  lang:'en', htmlLang:'en-US', hreflang:'en-US', ogLocale:'en_US', numberLocale:'en-US', market:'us', geo:'US',
   paths:{home:'index.html',catalog:'catalog.html',classic:'nfc-business-card.html',metal:'metal-business-card.html',google:'google-review-card.html',
     how:'how-it-works.html',platform:'platform.html',teams:'teams.html',reviews:'reviews.html',faq:'faq.html',blog:'blog/index.html',postDir:'blog/'},
   ui:{
@@ -78,7 +78,7 @@ export default {
     update:['Can I update my details without ordering a new card?','Yes. Edit your phone number, title, website, and links in your TapNoir profile. The same chip and QR code open the updated page. Changes to the printed artwork require a new card.'],
     capture:['Does a tap automatically share someone’s contact details?','No. Tapping opens your profile. Visitors choose whether to enter and submit their own contact information. You can find those submissions in the lead inbox.'],
     teams:['Can we order custom cards for our entire team?','Yes. Share your headcount, brand requirements, and preferred materials in a quote request. Each employee can have a personal profile with the company’s branding.'],
-    cost:['How much do TapNoir cards cost?','Pricing depends on the card material, quantity, and design. Larger orders receive volume savings. Include your preferred finish and estimated order size in your request for a tailored quote.'],
+    cost:['How much do TapNoir cards cost?','The PVC card is $49.99, the metal card is $69.99, and the Google review card is $34.99 per card. The more you order, the lower the price per card: as low as $34.99 for PVC, $47.99 for metal, and $13.99 for review cards. For 10 or more business cards, we prepare a special team quote. It is a one-time payment with no monthly fees and free shipping across the U.S.'],
     design:['What can we personalize?','Use your logo and brand colors on a full-color PVC card, or choose a matte black metal card with metallic gray engraving. Before production, we send a free digital proof for your approval. Your digital profile can include a photo, a title, contact information, and links.'],
     metal:['What changes when I choose metal?','The material, weight, and finish change. Both the PVC and metal cards support NFC, a QR code, an editable digital profile, scheduling, lead capture, and analytics.'],
     google:['Does the Google Review Card open a digital business card?','It opens the review form for your Google Business Profile. Choose a PVC or metal business card if you want to share personal details and collect leads.'],
@@ -190,7 +190,42 @@ export default {
       included:[['Custom review card','Your branding on a durable, reusable card.'],['NFC + QR','Customers tap their phone or scan the code.'],
         ['Direct link to your review form','Opens your Google Business Profile review page.'],['No app required','Works in the phone’s browser on iPhone and Android.'],
         ['Ready for every location','Order a card for each counter, table, or team member.']],
+      personalize:'After you order, share your logo and your business\'s Google review link. We prepare a digital proof before we produce your cards.',
       notes:['<b>Make asking easy.</b> Invite honest feedback from every customer and let them choose the rating and the words.']}
+  },
+  shop:{
+    successPath:'order-confirmed.html',
+    addToCart:'Add to cart', choosePack:'Choose your pack', each:'each', from:'From', regular:'Regular price',
+    tier:(min,max)=>min===max?`${min} card`:max?`${min}–${max} cards`:`${min}+ cards`,
+    recommended:'Recommended', bestValue:'Best value', save:p=>`Save ${p}%`,
+    teamTier:'10 or more', teamNote:'Special team pricing', bigQuote:n=>`Need more than ${n}? Get special pricing.`,
+    qty:'Quantity', total:'Total', secure:'Secure checkout with Stripe', shipLine:'Free shipping across the U.S.',
+    delivery:'Delivered 3–5 business days after you approve your design.',
+    cart:'Your cart', openCart:'Open cart', closeCart:'Close cart', empty:'Your cart is empty.', browse:'Shop cards',
+    uploadTitle:'Upload your logo or design', uploadHint:'PNG, JPG, SVG, PDF, AI, or EPS, up to 10 MB. Optional: you can also send it after checkout.', uploadRemove:'Remove file',
+    reviewLabel:'Google review link', optional:'(optional)', reviewHint:"Don't have it handy? We'll help you find it after checkout.",
+    subtotal:'Subtotal', saved:'You save', shipping:'Shipping', shippingValue:'Free across the U.S.', pay:'Check out securely',
+    fine:'You pay on Stripe with a credit or debit card and the other methods shown at checkout. After your purchase, we contact you to prepare your design.',
+    js:{
+      currency:'USD', locale:'en-US', each:'each', remove:'Remove', less:'Remove one card', more:'Add one card', qtyOf:'Quantity of {name}',
+      openCartN:'Open cart, {n} cards', openCart1:'Open cart, 1 card', openCart:'Open cart',
+      tip:'Add {n} more and pay {price} per card', overMax:'For more than {max} cards of the {name}, we offer special team pricing.', requestQuote:'Request a quote',
+      cancelled:'You canceled the payment. Your cart is saved for whenever you are ready.',
+      failed:"We couldn't prepare your payment.", retry:'Please try again. If it keeps failing,', leave:'leave us your details', help:'and we will help you complete your order.',
+      fileType:"We can't accept that format. Use PNG, JPG, SVG, PDF, AI, or EPS, or send it after checkout.", fileSize:'That file is larger than 10 MB. Choose a lighter one or send it after checkout.',
+      badUrl:'Check the review link: it should start with https://. Leave it blank if you do not have it.',
+      logo:'Logo: {name}', logoLater:'Logo: send it after checkout', addLogo:'Upload logo or design', changeLogo:'Change', removeLogo:'Remove', review:'Review link added',
+      chosen:'{name}', uploading:'Uploading your logo…', uploadFailed:'Your checkout continues, but your file could not be uploaded. We will ask you for it later.',
+      preparing:'Preparing your secure checkout…', opening:'Opening secure checkout…', save:'Save {p}%', perPiece:'USD per card', single:'USD', pieces:'{n} cards', piece:'1 card'
+    },
+    success:{
+      name:'Order confirmed', title:'Order Confirmed | TapNoir', meta:'Confirmation of your TapNoir order.',
+      paidTitle:'Thank you for your order<span data-name></span>!', paidCopy:'Your payment went through. We will contact you shortly to collect your logo, colors, and details, and we will prepare a digital proof of your cards.',
+      pendingTitle:'Your order is reserved<span data-name></span>.', pendingCopy:'Your payment is waiting for confirmation. As soon as it clears, we will email you and contact you to prepare your design.',
+      openTitle:'Your payment was not completed.', openCopy:'You were not charged. Your cart is saved, so you can finish your order whenever you are ready.', backToCart:'Back to cart',
+      order:'Order number', next:"What's next", steps:[['We contact you','By email or phone, using the details you entered at checkout.'],['You approve your design','We send you a digital proof to review.'],['We produce and ship','Free shipping across the U.S., 3–5 business days after you approve your design.']],
+      keep:'Keep exploring', questions:'Questions? Reach us through', contact:'the contact form'
+    }
   },
   pages:{
     home:{name:'Home',title:'NFC Digital Business Cards | Smart Metal & PVC Cards | TapNoir',

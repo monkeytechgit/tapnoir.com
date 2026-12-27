@@ -96,7 +96,7 @@ Nuestra guía para [dar seguimiento después de un evento](@post:follow-up) incl
 
 La buena etiqueta con las tarjetas de presentación es cuestión de respeto y de buen momento. Ofrece tu tarjeta cuando haya una razón para seguir en contacto, trata las tarjetas de los demás con cuidado y haz que el toque NFC sea sencillo y opcional. Luego da seguimiento mientras la conversación sigue fresca.
 
-Haz que cada intercambio fluya con la [tarjeta de presentación NFC de PVC](@classic) o la premium [tarjeta NFC metálica](@metal), ambas con código QR de respaldo y envío gratis en todo EE. UU.
+Haz que cada intercambio fluya con la [tarjeta de presentación NFC de PVC](@classic) o la premium [tarjeta NFC metálica](@metal), ambas con código QR de respaldo y envío gratis a todo México.
 ---faq
 Q: ¿Cuándo debes entregar tu tarjeta de presentación?
 A: Después de una conversación genuina, cuando hay una razón clara para seguir en contacto, y no en cuanto conoces a alguien.

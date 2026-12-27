@@ -77,7 +77,7 @@ No del todo. Algunas industrias y culturas todavía esperan papel, y una tarjeta
 
 La tarjeta de presentación siempre se ha adaptado a la forma en que la gente se conoce. Pasó de las charolas de plata a las carteras, de los grabados en cobre a las prensas offset, y ahora del papel a un toque. El ritual sobrevive porque funciona: un pequeño objeto que dice “recuérdame”.
 
-Escribe el siguiente capítulo de tu propia tarjeta con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), ambas con perfil digital editable y envío gratis en todo EE. UU.
+Escribe el siguiente capítulo de tu propia tarjeta con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), ambas con perfil digital editable y envío gratis a todo México.
 ---faq
 Q: ¿Cuándo se inventaron las tarjetas de presentación?
 A: No hay una fecha única. Las tarjetas de visita suelen rastrearse a China hace siglos, las trade cards aparecieron en el Londres del siglo XVII y la tarjeta moderna tomó forma en el siglo XX.

@@ -107,7 +107,7 @@ Las empresas entregan tarjetas NFC a cada nuevo colaborador con una marca consis
 
 El NFC es mucho más que pagar con un toque. Para las personas, automatiza rutinas diarias. Para negocios y profesionales, convierte momentos físicos (un apretón de manos, un cobro, una visita al stand) en resultados digitales.
 
-Pon el NFC a trabajar con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google). Envío gratis en todo EE. UU.
+Pon el NFC a trabajar con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google). Envío gratis a todo México.
 ---faq
 Q: ¿Para qué se usa más el NFC?
 A: Los pagos sin contacto son el uso más común, seguidos del transporte, las llaves digitales y las credenciales de acceso. Cada vez más negocios lo usan para reseñas, menús y tarjetas de presentación.

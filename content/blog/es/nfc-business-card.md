@@ -94,7 +94,7 @@ Las tarjetas NFC vienen en distintos materiales. Las de **PVC** son ligeras, res
 
 Una tarjeta de presentación NFC es una compra única que funciona durante años, siempre muestra tus datos más recientes y convierte presentaciones en prospectos. Es la mejora más práctica que puedes hacer a tu forma de hacer networking.
 
-Elige tu tarjeta: la [tarjeta de presentación NFC de PVC](@classic) a todo color o la [tarjeta NFC metálica](@metal) negro mate. Ambas incluyen perfil digital, acceso a la plataforma y envío gratis en todo EE. UU. ¿Pides para un grupo? Mira las [tarjetas para equipos](@teams).
+Elige tu tarjeta: la [tarjeta de presentación NFC de PVC](@classic) a todo color o la [tarjeta NFC metálica](@metal) negro mate. Ambas incluyen perfil digital, acceso a la plataforma y envío gratis a todo México. ¿Pides para un grupo? Mira las [tarjetas para equipos](@teams).
 ---faq
 Q: ¿Cómo funciona una tarjeta de presentación NFC?
 A: La tarjeta tiene un chip que guarda un enlace a tu perfil digital. Cuando alguien la toca con su celular, el perfil se abre en el navegador para que guarde tus datos.

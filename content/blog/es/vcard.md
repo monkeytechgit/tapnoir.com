@@ -91,7 +91,7 @@ Obtienes la universalidad de la vCard y la flexibilidad de un perfil vivo. Así 
 
 Las vCards son confiables y universales, pero son fotos fijas que se vuelven obsoletas. Un perfil digital vinculado a una tarjeta NFC y a un código QR se mantiene actualizado, hace más cosas y aun así permite guardar tu contacto con un toque.
 
-Consigue un perfil con botón de Guardar contacto integrado con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). Sin mensualidades y con envío gratis en todo EE. UU.
+Consigue un perfil con botón de Guardar contacto integrado con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal). Sin mensualidades y con envío gratis a todo México.
 ---faq
 Q: ¿Qué es un archivo .vcf?
 A: Un archivo .vcf es una vCard, un archivo de texto estándar que guarda datos de contacto. Los celulares y programas de correo pueden importarlo como un contacto nuevo.

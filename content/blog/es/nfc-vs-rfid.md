@@ -79,7 +79,7 @@ Cada tarjeta TapNoir lleva un chip NFC que abre un perfil digital con un toque, 
 
 El RFID es la gran familia; el NFC es su miembro de corto alcance y amigable con los celulares. Si necesitas escanear cientos de artículos desde el otro lado de una sala, piensa en RFID. Si quieres que una persona toque y obtenga algo útil al instante, como tus datos de contacto o tu página de reseñas de Google, el NFC es la herramienta correcta.
 
-Explora la [tarjeta de presentación NFC de PVC](@classic) y la [tarjeta de reseñas de Google](@google), ambas con NFC, código QR y envío gratis en todo EE. UU.
+Explora la [tarjeta de presentación NFC de PVC](@classic) y la [tarjeta de reseñas de Google](@google), ambas con NFC, código QR y envío gratis a todo México.
 ---faq
 Q: ¿El NFC es lo mismo que el RFID?
 A: No exactamente. El NFC es un subconjunto del RFID de alta frecuencia que funciona a 13.56 MHz con alcance muy corto y agrega normas para que los celulares lean etiquetas y actúen como etiquetas.

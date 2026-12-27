@@ -96,7 +96,7 @@ Más en [consejos de diseño para tarjetas de presentación](@post:design-tips).
 
 La mejor tarjeta de presentación es sencilla por fuera y completa por dentro. Imprime lo esencial, elimina lo que sobra y deja que un perfil digital cargue con todo lo demás, para que tu tarjeta nunca quede obsoleta.
 
-Crea una tarjeta limpia y moderna con la [tarjeta de presentación NFC de PVC](@classic), impresa a todo color, o la [tarjeta NFC metálica](@metal) grabada. Ambas incluyen perfil digital editable y envío gratis en todo EE. UU.
+Crea una tarjeta limpia y moderna con la [tarjeta de presentación NFC de PVC](@classic), impresa a todo color, o la [tarjeta NFC metálica](@metal) grabada. Ambas incluyen perfil digital editable y envío gratis a todo México.
 ---faq
 Q: ¿Qué información es indispensable en una tarjeta de presentación?
 A: Tu nombre, puesto, empresa, un teléfono, un correo electrónico y un sitio web o enlace de perfil.

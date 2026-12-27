@@ -75,7 +75,7 @@ No. Un chip NFC pasivo no tiene batería, ni GPS, ni forma de transmitir por sí
 
 Un chip NFC es un circuito diminuto y sin batería, con una antena que despierta cuando un celular se acerca, comparte un pequeño dato y vuelve a dormir. Su poder está en la sencillez: guarda un enlace, y ese enlace puede abrir lo que quieras, desde un formulario de reseñas hasta una tarjeta de presentación digital completa.
 
-Si quieres verlo en acción, explora la [tarjeta de presentación NFC de PVC](@classic) para el networking diario o la [tarjeta NFC metálica](@metal) para una primera impresión premium. Ambas incluyen perfil digital editable y envío gratis en todo EE. UU.
+Si quieres verlo en acción, explora la [tarjeta de presentación NFC de PVC](@classic) para el networking diario o la [tarjeta NFC metálica](@metal) para una primera impresión premium. Ambas incluyen perfil digital editable y envío gratis a todo México.
 ---faq
 Q: ¿Un chip NFC tiene batería?
 A: Los chips NFC pasivos, como los de las tarjetas de presentación y los stickers, no tienen batería. Se alimentan del campo magnético del celular que los toca.

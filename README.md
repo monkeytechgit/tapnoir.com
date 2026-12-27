@@ -14,9 +14,63 @@ Regeneration replaces direct edits to the HTML files. The canonical domain used 
 
 ## Quote requests
 
-While `quoteEndpoint` in `app.js` is empty, visitors can validate, edit, and copy requests on their device. The site sends no form data. Once a submission service is available, set the endpoint to the approved HTTPS URL, then commit and push.
+The quote form saves each request in the Supabase table `public.quote_requests`, the same table the TapLoop form uses. The table's existing `platform` column tells the sites apart: TapNoir rows have `'tapnoir'`, next to the existing `'taploop'` (the default) and `'holatap'`. The other tables in that database (orders, users, digital cards, NFC cards) are not used by this site.
 
-The client will POST JSON with the fields `product`, `quantity`, `name`, `email`, `phone`, `zip`, `company`, and `details` as strings. Product pages preset `product` and take `quantity` from the selected quantity tier. Product values are `classic`, `metal`, `google`, `mix`, and `unsure`. Validate the fields server-side and return a 2xx response only after accepting the request. Test a successful submission and a failed submission before public launch.
+- **Database setup:** run `supabase/migrations/20261227000000_platform_tapnoir.sql` once (SQL Editor, or `supabase db query --linked -f <file>`).
+  - It adds `'tapnoir'` to the allowed `platform` values of `quote_requests`, `orders`, and `stripe_events`.
+  - It adds the optional `postal_code`, `locale`, and `source_page` columns to `quote_requests`.
+  - The insert policy for the website ("Allow public quote request inserts") already exists.
+- **Browser settings:** `quoteEndpoint` and `quoteKey` at the top of `app.js`. The publishable key is meant to be public; the database policy limits it to inserting TapNoir requests. Set `quoteEndpoint` to `''` to turn sending off, so visitors can only copy their request.
+- **Saved fields:**
+
+  | Form field | Column |
+  | --- | --- |
+  | Product | `solution_type`: `pvc`, `metal`, `google`, `mix`, or `unsure` |
+  | Quantity | `approximate_quantity` |
+  | Name | `full_name` |
+  | Email | `email` |
+  | Phone | `phone` |
+  | Company | `company` |
+  | ZIP code | `postal_code` |
+  | Project details | `message` |
+
+  The site also saves `locale` (`en-US` or `es-MX`) and `source_page`, the page path.
+- **Spam:** a hidden `website` field catches simple bots. Their requests are not sent.
+- **If sending fails,** the visitor sees an error and can copy the request instead.
+
+## Store and checkout
+
+Each product page has a buy box (packs, quantity, add to cart) and every page has a cart drawer. Payment happens on Stripe Checkout.
+
+- **Markets:** the Spanish site sells in Mexico (MXN, shipping to Mexico only). The English site sells in the U.S. (USD, shipping to the U.S. only). Each market keeps its own cart in the browser (`tapnoirCart_mx`, `tapnoirCart_us`).
+- **Prices** live in two places that must match:
+  - `tools/content/shop.mjs`: the prices shown on the site, the struck-through regular prices, and the purchase limits.
+  - `CATALOG` in `supabase/functions/checkout-tapnoir/index.ts`: the prices that are charged. Mexico uses the Stripe price IDs. The U.S. uses the same Stripe products with USD amounts set in the function.
+  - The function never trusts the browser: it recalculates every amount, and it cancels the session if Stripe's total does not match the catalog.
+- **Limits:** PVC and metal sell up to 9 cards per order; 10 or more goes to a quote request. The Google review card sells up to 50.
+- **Flow:**
+  1. The cart sends the products and quantities to `checkout-tapnoir`.
+  2. The function saves the order in `orders` and `order_items` with `platform = 'tapnoir'`, and creates the Stripe Checkout session (free shipping, 3–5 business days, phone required).
+  3. After paying, Stripe returns the customer to `/es/compra-exitosa.html` or `/order-confirmed.html`. The page asks the function for the real payment status and shows the thank-you message with the order number.
+  4. If the customer cancels, they return to the page they left with their cart saved.
+- **Logos and designs:** each product's buy box has an optional file field (PNG, JPG, WEBP, GIF, SVG, PDF, AI, EPS, up to 10 MB). The Google review card also has an optional review link field.
+  - The file stays in the visitor's browser (IndexedDB) until checkout.
+  - At checkout, `checkout-tapnoir` adds a row to `order_files` and returns a signed upload URL. The browser uploads the file to the `order-files` bucket at `tapnoir/<order number>-<order id>/<line>-<file name>`, then opens Stripe.
+  - The review link is saved in `order_review_links`.
+  - Items without a file keep `logo_pending = true`. Google items without a link keep `review_link_pending = true`.
+  - When the payment arrives, `stripe-webhook-tapnoir` checks Storage and marks each file `uploaded` or `missing`. A missing file sets `logo_pending` back to true.
+- **Webhook:** `stripe-webhook-tapnoir` marks orders as paid, failed, expired, refunded, or disputed.
+  - Stripe endpoint URL: `https://ejhkjyofrazyxtxkohfo.supabase.co/functions/v1/stripe-webhook-tapnoir`
+  - Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `charge.dispute.created`.
+- **Secrets** (Supabase, never in this repo): `STRIPE_SECRET_KEY_TAPNOIR` and `STRIPE_WEBHOOK_SECRET_TAPNOIR`.
+- **Deploy the functions:**
+
+  ```sh
+  supabase functions deploy checkout-tapnoir --no-verify-jwt --project-ref ejhkjyofrazyxtxkohfo
+  supabase functions deploy stripe-webhook-tapnoir --no-verify-jwt --project-ref ejhkjyofrazyxtxkohfo
+  ```
+
+- **Regular prices:** only show a struck-through price that the product really sold at. Consumer laws in Mexico (PROFECO) and the U.S. (FTC) require it.
 
 ## Ratings and reviews
 

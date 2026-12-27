@@ -73,7 +73,7 @@ Con una tarjeta de presentación NFC, la otra persona solo toca tu tarjeta con s
 
 El Bluetooth está hecho para conexiones continuas a distancia. El NFC, para acciones instantáneas e intencionales de cerca. Para el networking en persona, el NFC es el claro ganador: un toque y tu nuevo contacto tiene todo lo que necesita.
 
-Mira cómo funciona con la [tarjeta de presentación NFC de PVC](@classic) o la premium [tarjeta NFC metálica](@metal). Ambas incluyen perfil digital, código QR de respaldo y envío gratis en todo EE. UU.
+Mira cómo funciona con la [tarjeta de presentación NFC de PVC](@classic) o la premium [tarjeta NFC metálica](@metal). Ambas incluyen perfil digital, código QR de respaldo y envío gratis a todo México.
 ---faq
 Q: ¿El NFC es más rápido que el Bluetooth?
 A: El Bluetooth transfiere más datos por segundo, pero el NFC se conecta al instante sin emparejar, así que tareas pequeñas como compartir un enlace o pagar se sienten más rápidas con NFC.

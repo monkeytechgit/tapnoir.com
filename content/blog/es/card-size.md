@@ -84,7 +84,7 @@ El tamaño es parte de la primera impresión. Los formatos raros pueden destacar
 
 Para tarjetas de papel en EE. UU., diseña en 3.5 × 2 pulgadas con 1/8 de pulgada de sangrado. Para tarjetas NFC, espera el tamaño de tarjeta de crédito, CR80, que cabe en cualquier cartera y deja espacio a la antena. En ambos casos, mantén el texto dentro del área segura y deja que un perfil digital cargue con los detalles.
 
-Consigue una tarjeta del tamaño correcto y siempre actualizada: la [tarjeta de presentación NFC de PVC](@classic) a todo color o la [tarjeta NFC metálica](@metal) grabada. Cada pedido incluye una prueba de diseño digital gratis y envío gratis en todo EE. UU.
+Consigue una tarjeta del tamaño correcto y siempre actualizada: la [tarjeta de presentación NFC de PVC](@classic) a todo color o la [tarjeta NFC metálica](@metal) grabada. Cada pedido incluye una prueba de diseño digital gratis y envío gratis a todo México.
 ---faq
 Q: ¿Cuál es el tamaño estándar de una tarjeta de presentación en EE. UU.?
 A: 3.5 × 2 pulgadas, es decir, 88.9 × 50.8 mm. Con 1/8 de pulgada de sangrado por lado, el archivo de impresión debe medir 3.75 × 2.25 pulgadas.

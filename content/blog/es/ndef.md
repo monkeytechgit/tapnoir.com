@@ -84,7 +84,7 @@ Cada tarjeta TapNoir se codifica con un único registro URI limpio que apunta a 
 
 El NDEF es el estándar invisible que vuelve universales a las etiquetas NFC. Para cualquiera que comparte información con el público, la lección es simple: usa un enlace bien formado, bloquea la etiqueta y guarda todo lo demás en una página editable.
 
-Consigue una tarjeta bien codificada desde el primer día: la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google), todas con envío gratis en todo EE. UU.
+Consigue una tarjeta bien codificada desde el primer día: la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o la [tarjeta de reseñas de Google](@google), todas con envío gratis a todo México.
 ---faq
 Q: ¿Qué significa NDEF?
 A: NDEF significa NFC Data Exchange Format, un estándar del NFC Forum para guardar datos como enlaces y texto en etiquetas NFC.

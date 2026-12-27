@@ -68,7 +68,7 @@ Sin importar el material, una tarjeta TapNoir incluye:
 - Analíticas de visitas y clics
 - Acceso a la plataforma sin mensualidades
 - Prueba de diseño digital gratis
-- Envío gratis en todo EE. UU.
+- Envío gratis a todo México.
 
 ## Combinar materiales en un equipo
 

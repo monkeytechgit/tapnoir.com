@@ -82,7 +82,7 @@ Así está diseñada cada tarjeta TapNoir. Tocas o escaneas y se abre tu perfil 
 
 Los códigos QR son universales y económicos. El NFC es más rápido y se siente más premium. Para compartir tu contacto, la respuesta ganadora es una tarjeta que haga las dos cosas, para que cualquier persona que conozcas pueda conectar en segundos.
 
-Explora tarjetas que combinan NFC y QR: la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) y la [tarjeta de reseñas de Google](@google). Envío gratis en todo EE. UU.
+Explora tarjetas que combinan NFC y QR: la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) y la [tarjeta de reseñas de Google](@google). Envío gratis a todo México.
 ---faq
 Q: ¿El NFC es mejor que un código QR?
 A: El NFC es más rápido y fluido, mientras que los códigos QR funcionan en más celulares y a mayor distancia. En tarjetas de presentación, usar ambos asegura que todos puedan conectar.

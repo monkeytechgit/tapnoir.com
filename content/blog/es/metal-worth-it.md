@@ -82,7 +82,7 @@ A algunas personas les preocupa que una tarjeta metálica se vea ostentosa. En l
 
 Una tarjeta de presentación metálica con NFC vale la pena si tus relaciones son de alto valor y quieres una presentación que la gente recuerde. Como es reutilizable y siempre está actualizada, con el tiempo suele costar menos que reimprimir papel. Si repartes tarjetas por cientos o necesitas todo color, el PVC te queda mejor.
 
-Mira la [tarjeta NFC metálica](@metal) negro mate con grabado metálico o compárala con la [tarjeta de presentación NFC de PVC](@classic) a todo color. Ambas incluyen perfil digital, sin mensualidades y con envío gratis en todo EE. UU.
+Mira la [tarjeta NFC metálica](@metal) negro mate con grabado metálico o compárala con la [tarjeta de presentación NFC de PVC](@classic) a todo color. Ambas incluyen perfil digital, sin mensualidades y con envío gratis a todo México.
 ---faq
 Q: ¿Las tarjetas metálicas causan mejor impresión?
 A: Mucha gente las encuentra más memorables por su peso y acabado, y es menos probable que las tiren que a las de papel.

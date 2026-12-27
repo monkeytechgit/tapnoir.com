@@ -88,7 +88,7 @@ Muchos profesionales llevan unas cuantas tarjetas de papel para estos casos y us
 
 El costo real de las tarjetas de papel no es la factura de impresión. Son las reimpresiones, las cajas desperdiciadas, el tiempo administrativo y los prospectos a los que nunca se dio seguimiento. Una tarjeta NFC reutilizable con perfil editable sustituye la mayoría de esos costos con una sola compra.
 
-Equípate o equipa a tu equipo con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o un [despliegue para equipos](@teams). Solicita una cotización para precios por volumen, con envío gratis en todo EE. UU.
+Equípate o equipa a tu equipo con la [tarjeta de presentación NFC de PVC](@classic), la [tarjeta NFC metálica](@metal) o un [despliegue para equipos](@teams). Solicita una cotización para precios por volumen, con envío gratis a todo México.
 ---faq
 Q: ¿Cuánto cuestan realmente las tarjetas de papel?
 A: Además de la impresión, suma reimpresiones por cambios, tiempo de diseño y administración, envíos urgentes, inventario desechado y el valor de los prospectos perdidos por contactos que nunca se guardaron.

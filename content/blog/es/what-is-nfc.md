@@ -100,7 +100,7 @@ Como la tarjeta solo guarda un enlace, puedes cambiar todo en tu perfil, desde t
 
 El NFC es una forma de corto alcance, sin batería e intencional para que los dispositivos intercambien pequeñas cantidades de datos. Ya procesa miles de millones de pagos y viajes en transporte, y es ideal para todo lo que debe ocurrir con un toque deliberado. Para los profesionales, eso lo vuelve perfecto para compartir datos de contacto: una tarjeta, un toque, y la persona que acabas de conocer tiene todo lo que necesita.
 
-¿Listo para aprovechar el NFC? Compara la [tarjeta de presentación NFC de PVC](@classic) a todo color y la [tarjeta NFC metálica](@metal) negro mate, ambas con perfil digital incluido y envío gratis en todo EE. UU.
+¿Listo para aprovechar el NFC? Compara la [tarjeta de presentación NFC de PVC](@classic) a todo color y la [tarjeta NFC metálica](@metal) negro mate, ambas con perfil digital incluido y envío gratis a todo México.
 ---faq
 Q: ¿Qué significa NFC en mi celular?
 A: NFC significa comunicación de campo cercano. Permite que tu celular lea etiquetas y tarjetas NFC y haga pagos sin contacto cuando está a unos 4 cm de otro dispositivo NFC.

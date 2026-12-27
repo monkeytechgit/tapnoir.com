@@ -95,7 +95,7 @@ Los teléfonos, puestos y enlaces cambian. Imprimirlos significa reimprimir desp
 
 El gran diseño de tarjetas es sencillo, legible y fiel a tu marca. En las tarjetas NFC, suma una regla más: que sea obvio que se puede tocar. Hazlo y la gente conservará tu tarjeta y la usará de verdad.
 
-TapNoir incluye una prueba de diseño digital gratis con cada pedido, para que revises tu diseño antes de la producción. Elige la [tarjeta de presentación NFC de PVC](@classic) para diseños a todo color o la [tarjeta NFC metálica](@metal) para un estilo grabado y minimalista. Envío gratis en todo EE. UU.
+TapNoir incluye una prueba de diseño digital gratis con cada pedido, para que revises tu diseño antes de la producción. Elige la [tarjeta de presentación NFC de PVC](@classic) para diseños a todo color o la [tarjeta NFC metálica](@metal) para un estilo grabado y minimalista. Envío gratis a todo México.
 ---faq
 Q: ¿Cuál es el mejor tamaño de letra para una tarjeta de presentación?
 A: Usa al menos 8–9 pt para los datos de contacto y tamaños mayores para tu nombre. Evita bajar de 7 pt.

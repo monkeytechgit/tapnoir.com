@@ -68,7 +68,7 @@ Las tarjetas TapNoir incluyen la plataforma de perfil digital **sin cuotas mensu
 - Enlaces para agendar
 - Estadísticas de visitas al perfil y clics en enlaces
 - Prueba digital gratis del diseño de tu tarjeta
-- Envío gratis en todo EE. UU.
+- Envío gratis a todo México.
 
 Conoce más sobre la [plataforma](@platform), o compara las tarjetas de [PVC](@classic) y de [metal](@metal). ¿Vas a pedir para una empresa? Mira las [tarjetas para equipos](@teams).
 

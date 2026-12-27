@@ -109,7 +109,7 @@ Luego actualiza tu perfil. Tu tarjeta NFC sigue funcionando y todos los que la t
 
 Los mejores perfiles digitales son enfocados: quién eres, por qué importa y un siguiente paso evidente. Combínalo con un botón de Guardar contacto y un formulario corto, y cada toque se vuelve una oportunidad.
 
-Los perfiles TapNoir incluyen botón de Guardar contacto, enlaces para agendar, formularios de prospectos y analíticas en la [plataforma](@platform). Combina el tuyo con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), sin mensualidades y con envío gratis en todo EE. UU.
+Los perfiles TapNoir incluyen botón de Guardar contacto, enlaces para agendar, formularios de prospectos y analíticas en la [plataforma](@platform). Combina el tuyo con la [tarjeta de presentación NFC de PVC](@classic) o la [tarjeta NFC metálica](@metal), sin mensualidades y con envío gratis a todo México.
 ---faq
 Q: ¿Cuántos enlaces debe tener una tarjeta digital?
 A: Cinco o seis enlaces enfocados suelen funcionar mejor. Demasiadas opciones dificultan que la gente actúe.

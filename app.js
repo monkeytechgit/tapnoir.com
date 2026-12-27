@@ -1,6 +1,11 @@
-// Set this to the HTTPS endpoint that will accept quote requests as JSON.
-// With no endpoint, the request stays in this tab and can be copied by the visitor.
-const quoteEndpoint = ''
+// Quote requests are saved in the shared Supabase table public.quote_requests (also used by TapLoop),
+// tagged platform = 'tapnoir'. The publishable key is meant to be public: row level security only lets it
+// insert TapNoir requests (see supabase/migrations/20261227000000_platform_tapnoir.sql). Set quoteEndpoint to '' to turn
+// sending off; visitors can then copy their request instead.
+const quoteEndpoint = 'https://ejhkjyofrazyxtxkohfo.supabase.co/rest/v1/quote_requests'
+const quoteKey = 'sb_publishable_ribBhkoG7aMUFCYPdTz31A_771e34uJ'
+// Form product values → solution_type, using the same product ids as TapLoop orders.
+const solutionTypes = {classic: 'pvc', metal: 'metal', google: 'google', mix: 'mix', unsure: 'unsure'}
 
 // Interface text in the page's language (English unless the page is Spanish).
 const es = document.documentElement.lang.startsWith('es')
@@ -119,18 +124,23 @@ function showProduct() {
 }
 form.elements.product.addEventListener('change', showProduct)
 
-for (const trigger of all('[data-quote]')) {
-  trigger.onclick = () => {
-    const product = trigger.dataset.quote || presets[document.body.dataset.page]
-    if (product) form.elements.product.value = product
-    showProduct()
-    if (!send.disabled) {
-      send.hidden = edit.hidden = false
-      showReview(false)
-    }
-    quote.showModal()
+// Any [data-quote] button opens the quote form, also buttons added later (cart notices).
+// data-quote presets the product; data-qty presets the quantity (team quotes for 10 or more).
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-quote]')
+  if (!trigger) return
+  event.preventDefault()
+  for (const open of all('dialog[open]')) if (open !== quote) open.close()
+  const product = trigger.dataset.quote || presets[document.body.dataset.page]
+  if (product) form.elements.product.value = product
+  if (trigger.dataset.qty) form.elements.quantity.value = trigger.dataset.qty
+  showProduct()
+  if (!send.disabled) {
+    send.hidden = edit.hidden = false
+    showReview(false)
   }
-}
+  quote.showModal()
+})
 
 form.addEventListener('submit', event => {
   event.preventDefault()
@@ -161,19 +171,40 @@ send.onclick = async () => {
     }
     return
   }
+  const fields = form.elements
+  const finish = () => {
+    one('#review-note').textContent = T.sent
+    form.reset()
+    showProduct()
+    send.hidden = edit.hidden = true
+  }
+  // Bots fill the hidden "website" field; they get the normal thank-you and nothing is saved.
+  if (fields.website.value) return finish()
+  const text = field => fields[field].value.trim() || null
+  const record = {
+    platform: 'tapnoir',
+    solution_type: solutionTypes[fields.product.value] || 'unsure',
+    approximate_quantity: Math.min(999999, Math.max(1, parseInt(fields.quantity.value, 10) || 1)),
+    full_name: text('name'),
+    email: text('email'),
+    phone: text('phone'),
+    company: text('company'),
+    postal_code: text('zip'),
+    message: text('details'),
+    locale: es ? 'es-MX' : 'en-US',
+    source_page: location.pathname
+  }
   edit.disabled = send.disabled = true
   send.textContent = T.sending
   try {
     const response = await fetch(quoteEndpoint, {
       method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      headers: {'Content-Type': 'application/json', apikey: quoteKey, Prefer: 'return=minimal'},
+      body: JSON.stringify(record),
       signal: AbortSignal.timeout(15000)
     })
     if (!response.ok) throw new Error('Unable to send')
-    one('#review-note').textContent = T.sent
-    form.reset()
-    send.hidden = edit.hidden = true
+    finish()
   } catch {
     statusText.textContent = T.failed
   } finally {
@@ -267,7 +298,7 @@ for (const gallery of all('[data-gallery]')) {
 
 // Mobile quick-quote bar appears once the main call to action scrolls out of view.
 const buyBar = one('.buy-bar')
-const buyActions = one('#buy-actions')
+const buyActions = one('[data-buy] [data-add]') || one('#buy-actions')
 if (buyBar && buyActions && 'IntersectionObserver' in window) {
   const footerEl = one('footer')
   let pastActions = false
@@ -385,4 +416,406 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
     }
   }, {rootMargin: '-20% 0px -70% 0px'})
   byId.forEach((link, id) => { const target = document.getElementById(id); if (target) spy.observe(target) })
+}
+
+// ---------------------------------------------------------------------------
+// Store: cart, Stripe Checkout and the order confirmation page.
+// Prices come from #shop-data (built from tools/content/shop.mjs) and are only shown here:
+// the checkout-tapnoir function recalculates every amount before creating the Stripe session.
+const shopData = (() => { try { return JSON.parse(one('#shop-data')?.textContent || 'null') } catch { return null } })()
+if (shopData) {
+  const S = shopData
+  const P = S.products
+  const t = (key, vars = {}) => (S.t[key] || '').replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? '')
+  const fmt = n => new Intl.NumberFormat(S.locale, {style: 'currency', currency: S.currency, currencyDisplay: 'narrowSymbol',
+    minimumFractionDigits: S.cents ? 2 : 0, maximumFractionDigits: S.cents ? 2 : 0}).format(n)
+  const round = n => Math.round(n * 100) / 100
+  const tierFor = (id, qty) => P[id].tiers.reduce((found, tier) => qty >= tier[0] ? tier : found, P[id].tiers[0])
+  const unit = (id, qty) => tierFor(id, qty)[1]
+  const nextTier = (id, qty) => P[id].tiers.find(([min]) => min > qty && min <= P[id].max)
+  const storeKey = 'tapnoirCart_' + S.market
+
+  const extrasKey = 'tapnoirCartExtras_' + S.market
+
+  // Logos and designs the customer picks: the files stay in this browser (IndexedDB) until checkout,
+  // where they are uploaded to the order-files bucket through signed URLs from checkout-tapnoir.
+  const MAX_FILE = 10 * 1024 * 1024
+  const FILE_TYPES = {png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+    svg: 'image/svg+xml', pdf: 'application/pdf', ai: 'application/postscript', eps: 'application/postscript'}
+  const fileType = name => FILE_TYPES[String(name || '').split('.').pop().toLowerCase()] || null
+  const fileProblem = file => !file ? '' : !fileType(file.name) ? t('fileType') : file.size > MAX_FILE ? t('fileSize') : ''
+  let dbPromise
+  const db = () => dbPromise ||= new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'))
+    const request = indexedDB.open('tapnoirCartFiles', 1)
+    request.onupgradeneeded = () => request.result.createObjectStore('files')
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+  const fileStore = async (mode, fn) => {
+    const database = await db()
+    return new Promise((resolve, reject) => {
+      const tx = database.transaction('files', mode)
+      const request = fn(tx.objectStore('files'))
+      tx.oncomplete = () => resolve(request && request.result)
+      tx.onerror = () => reject(tx.error)
+    })
+  }
+  const fileKey = id => S.market + ':' + id
+  const saveFile = (id, file) => fileStore('readwrite', s => s.put(file, fileKey(id))).then(() => true, () => false)
+  const loadFile = id => fileStore('readonly', s => s.get(fileKey(id))).catch(() => null)
+  const dropFile = id => fileStore('readwrite', s => s.delete(fileKey(id))).catch(() => null)
+
+  // Cart: {productId: qty}; extras: {productId: {logo: {name, size}, review}}. Saved per market,
+  // so the U.S. and Mexico carts never mix.
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storeKey) || '{}')
+      return Object.fromEntries(Object.entries(saved).filter(([id, q]) => P[id] && Number.isInteger(q) && q > 0))
+    } catch { return {} }
+  }
+  const loadExtras = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(extrasKey) || '{}')
+      return saved && typeof saved === 'object' ? saved : {}
+    } catch { return {} }
+  }
+  let cart = load()
+  let extras = loadExtras()
+  const save = () => {
+    for (const id of Object.keys(extras)) if (!cart[id]) delete extras[id]
+    try { localStorage.setItem(storeKey, JSON.stringify(cart)); localStorage.setItem(extrasKey, JSON.stringify(extras)) } catch {}
+  }
+  const extra = id => extras[id] ||= {}
+  const setQty = (id, qty) => {
+    qty = Math.max(0, Math.floor(Number(qty) || 0))
+    if (qty) cart[id] = qty
+    else { delete cart[id]; if (extras[id]?.logo) dropFile(id); delete extras[id] }
+    save()
+    render()
+  }
+  const setLogo = async (id, file) => {
+    if (!file) { dropFile(id); delete extra(id).logo; save(); render(); return true }
+    const stored = await saveFile(id, file)
+    if (stored) extra(id).logo = {name: file.name, size: file.size}
+    else delete extra(id).logo // The browser cannot keep the file: it is requested after payment.
+    save()
+    render()
+    return stored
+  }
+  const clearCart = () => {
+    for (const id of Object.keys(cart)) dropFile(id)
+    cart = {}
+    extras = {}
+    save()
+    render()
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === storeKey || event.key === extrasKey) { cart = load(); extras = loadExtras(); render() }
+  })
+
+  const drawer = one('.cart-drawer')
+  const lines = one('[data-cart-lines]', drawer)
+  const emptyBox = one('[data-cart-empty]', drawer)
+  const foot = one('[data-cart-foot]', drawer)
+  const notice = one('[data-cart-notice]', drawer)
+  const payButton = one('[data-checkout]', drawer)
+  const payLabel = one('span', payButton)
+  const payText = payLabel.textContent
+  let busy = false
+
+  const showNotice = (html, tone = 'info') => {
+    notice.innerHTML = html
+    notice.dataset.tone = tone
+    notice.hidden = !html
+  }
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c])
+
+  const lineExtras = id => {
+    const x = extras[id] || {}
+    const accept = '.png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.ai,.eps'
+    const logo = x.logo
+      ? `<p class="cart-file">${escapeHtml(t('logo', {name: x.logo.name}))}
+          <label class="link">${escapeHtml(t('changeLogo'))}<input type="file" accept="${accept}" data-line-file hidden></label>
+          <button class="link" type="button" data-line-file-remove>${escapeHtml(t('removeLogo'))}</button></p>`
+      : `<p class="cart-file muted">${escapeHtml(t('logoLater'))}
+          <label class="link">${escapeHtml(t('addLogo'))}<input type="file" accept="${accept}" data-line-file hidden></label></p>`
+    return logo + (x.review ? `<p class="cart-file">${escapeHtml(t('review'))}</p>` : '')
+  }
+
+  function render() {
+    const ids = Object.keys(cart)
+    const pieces = ids.reduce((n, id) => n + cart[id], 0)
+    for (const badge of all('[data-cart-count]')) { badge.textContent = pieces > 99 ? '99+' : pieces; badge.hidden = !pieces }
+    for (const button of all('.cart-button')) button.setAttribute('aria-label', pieces ? (pieces === 1 ? t('openCart1') : t('openCartN', {n: pieces})) : t('openCart'))
+    emptyBox.hidden = ids.length > 0
+    foot.hidden = !ids.length
+    let subtotal = 0, regular = 0, overMax = null
+    lines.innerHTML = ids.map(id => {
+      const p = P[id], qty = cart[id], price = unit(id, qty), next = nextTier(id, qty)
+      const line = round(price * qty)
+      subtotal += line
+      regular += p.compare * qty
+      if (qty > p.max) overMax = id
+      const label = escapeHtml(p.name)
+      return `<li class="cart-line" data-line="${id}">
+        <a class="cart-thumb" href="${p.page}"><img src="${p.img}" alt="" width="1300" height="1000" loading="lazy" decoding="async"></a>
+        <div class="cart-info">
+          <a class="cart-name" href="${p.page}">${label}</a>
+          <p class="cart-unit">${fmt(price)} ${qty > 1 ? t('each') : ''} <s>${fmt(p.compare)}</s></p>
+          <div class="stepper small">
+            <button type="button" data-line-step="-1" aria-label="${escapeHtml(t('less'))}">−</button>
+            <input type="number" inputmode="numeric" min="1" max="${p.max}" value="${qty}" data-line-qty aria-label="${escapeHtml(t('qtyOf', {name: p.name}))}">
+            <button type="button" data-line-step="1" aria-label="${escapeHtml(t('more'))}"${qty >= p.max ? ' disabled' : ''}>+</button>
+          </div>
+          ${lineExtras(id)}
+          ${next && qty <= p.max ? `<p class="cart-tip">${escapeHtml(t('tip', {n: next[0] - qty, price: fmt(next[1])}))}</p>` : ''}
+        </div>
+        <div class="cart-side">
+          <b class="cart-line-total">${fmt(line)}</b>
+          <button class="link cart-remove" type="button" data-line-remove>${escapeHtml(t('remove'))}</button>
+        </div>
+      </li>`
+    }).join('')
+    subtotal = round(subtotal)
+    const saved = round(regular - subtotal)
+    one('[data-cart-subtotal]', drawer).textContent = fmt(subtotal) + ' ' + S.currency
+    one('[data-cart-total]', drawer).textContent = fmt(subtotal) + ' ' + S.currency
+    one('[data-cart-save-row]', drawer).hidden = saved <= 0
+    one('[data-cart-save]', drawer).textContent = fmt(saved)
+    if (overMax) {
+      showNotice(`${escapeHtml(t('overMax', {max: P[overMax].max, name: P[overMax].name}))} <button class="link" type="button" data-quote="${overMax}" data-qty="${cart[overMax]}">${escapeHtml(t('requestQuote'))}</button>`, 'warn')
+    } else if (notice.dataset.tone === 'warn') showNotice('')
+    payButton.disabled = busy || !ids.length || !!overMax
+    syncBoxes()
+  }
+
+  // Drawer controls (event delegation, the lines are re-rendered).
+  drawer.addEventListener('click', event => {
+    const line = event.target.closest('[data-line]')
+    if (!line) return
+    const id = line.dataset.line
+    const step = event.target.closest('[data-line-step]')
+    if (step) setQty(id, Math.min(P[id].max, cart[id] + Number(step.dataset.lineStep)) || 0)
+    else if (event.target.closest('[data-line-remove]')) setQty(id, 0)
+    else if (event.target.closest('[data-line-file-remove]')) setLogo(id, null)
+  })
+  drawer.addEventListener('change', event => {
+    const picker = event.target.closest('[data-line-file]')
+    if (picker) {
+      const id = picker.closest('[data-line]').dataset.line
+      const file = picker.files[0]
+      const problem = fileProblem(file)
+      if (problem) showNotice(escapeHtml(problem), 'error')
+      else if (file) { if (notice.dataset.tone === 'error') showNotice(''); setLogo(id, file) }
+      return
+    }
+    const input = event.target.closest('[data-line-qty]')
+    if (!input) return
+    const id = input.closest('[data-line]').dataset.line
+    const qty = Math.floor(Number(input.value))
+    setQty(id, qty > 0 ? qty : cart[id])
+  })
+
+  const openCart = () => {
+    for (const open of all('dialog[open]')) if (open !== drawer) open.close()
+    openNavigation(false)
+    render()
+    if (!drawer.open) drawer.showModal()
+  }
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-cart-open]')) { event.preventDefault(); openCart() }
+  })
+
+  // Checkout: create the order and the Stripe session in the checkout-tapnoir function, then go to Stripe.
+  payButton.addEventListener('click', async () => {
+    if (busy || payButton.disabled) return
+    busy = true
+    payButton.disabled = true
+    payButton.setAttribute('aria-busy', 'true')
+    payLabel.textContent = t('preparing')
+    showNotice('')
+    const params = new URLSearchParams(location.search)
+    const utm = Object.fromEntries(['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].filter(k => params.get(k)).map(k => [k, params.get(k)]))
+    try {
+      const ids = Object.keys(cart)
+      const files = await Promise.all(ids.map(id => extras[id]?.logo ? loadFile(id) : null))
+      const response = await fetch(S.api, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', apikey: S.key, Authorization: 'Bearer ' + S.key},
+        body: JSON.stringify({market: S.market,
+          items: ids.map((id, n) => ({
+            product: P[id].product,
+            qty: cart[id],
+            file: files[n] && fileType(extras[id].logo.name) ? {name: extras[id].logo.name, size: files[n].size, type: fileType(extras[id].logo.name)} : null,
+            reviewLink: extras[id]?.review || null
+          })),
+          context: {page: location.href.split('#')[0], referrer: document.referrer || null, utm}})
+      })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.checkoutUrl) throw Object.assign(new Error(result.error || response.status), {shown: result.error})
+      // Upload each logo to its signed URL (order-files bucket). Three tries; if it still fails the order
+      // keeps "logo pending" (the webhook checks Storage) and the customer goes on to pay.
+      if (result.uploads?.length) {
+        payLabel.textContent = t('uploading')
+        const results = await Promise.all(result.uploads.map(async upload => {
+          const file = files[upload.position - 1]
+          if (!file) return true
+          const type = fileType(extras[ids[upload.position - 1]].logo.name)
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              const r = await fetch(upload.signedUrl, {method: 'PUT', headers: {'Content-Type': type, 'x-upsert': 'true'}, body: file})
+              if (r.ok) return true
+              if (r.status < 500 && r.status !== 408 && r.status !== 429) return false
+            } catch {}
+            await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)))
+          }
+          return false
+        }))
+        if (results.includes(false)) console.warn(t('uploadFailed'))
+      }
+      payLabel.textContent = t('opening')
+      location.assign(result.checkoutUrl)
+      // Leave the button busy: the page is navigating to Stripe.
+      setTimeout(() => { busy = false; payButton.removeAttribute('aria-busy'); payLabel.textContent = payText; render() }, 8000)
+    } catch (error) {
+      console.error('Checkout error', error)
+      busy = false
+      payButton.removeAttribute('aria-busy')
+      payLabel.textContent = payText
+      showNotice(`<b>${escapeHtml(error.shown || t('failed'))}</b> ${escapeHtml(t('retry'))} <button class="link" type="button" data-quote>${escapeHtml(t('leave'))}</button> ${escapeHtml(t('help'))}`, 'error')
+      render()
+    }
+  })
+
+  // Buy box on product pages: pack, quantity, price and add to cart.
+  const boxes = all('[data-buy]')
+  function syncBoxes() {
+    for (const box of boxes) box.refresh?.()
+  }
+  for (const box of boxes) {
+    const id = box.dataset.buy, p = P[id]
+    if (!p) continue
+    const input = one('input[data-qty]', box)
+    const radios = all('input[type="radio"]', box)
+    const [minus, plus] = all('[data-step]', box)
+    const addButton = one('[data-add]', box)
+    const addText = addButton.innerHTML
+    const logoInput = one('[data-logo]', box)
+    const logoName = one('[data-logo-name]', box)
+    const logoTitle = logoName?.textContent
+    const logoClear = one('[data-logo-clear]', box)
+    const reviewInput = one('[data-review]', box)
+    const boxError = one('[data-buy-error]', box)
+    const showError = message => { boxError.textContent = message; boxError.hidden = !message }
+    const resetLogo = () => {
+      if (!logoInput) return
+      logoInput.value = ''
+      logoName.textContent = logoTitle
+      logoClear.hidden = true
+      box.classList.remove('has-file')
+    }
+    if (logoInput) {
+      logoInput.addEventListener('change', () => {
+        const file = logoInput.files[0]
+        const problem = fileProblem(file)
+        showError(problem)
+        if (problem || !file) return resetLogo()
+        logoName.textContent = t('chosen', {name: file.name})
+        logoClear.hidden = false
+        box.classList.add('has-file')
+      })
+      logoClear.onclick = () => { resetLogo(); showError('') }
+    }
+    const reviewValue = () => {
+      const value = reviewInput?.value.trim() || ''
+      if (!value) return ''
+      try {
+        const url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value)
+        return url.hostname.includes('.') ? url.toString() : null
+      } catch { return null }
+    }
+    const show = () => {
+      const qty = Math.min(p.max, Math.max(1, Math.floor(Number(input.value)) || 1))
+      input.value = qty
+      const price = unit(id, qty)
+      one('[data-price]', box).textContent = fmt(price)
+      one('[data-price-note]', box).textContent = qty > 1 ? t('perPiece') : t('single')
+      one('[data-save]', box).textContent = t('save', {p: Math.round((1 - price / p.compare) * 100)})
+      one('[data-total]', box).textContent = fmt(round(price * qty))
+      const tier = tierFor(id, qty)[0]
+      for (const radio of radios) radio.checked = Number(radio.value) === tier
+      minus.disabled = qty <= 1
+      plus.disabled = qty >= p.max
+    }
+    box.refresh = show
+    for (const radio of radios) radio.addEventListener('change', () => { input.value = radio.value; show() })
+    minus.onclick = () => { input.value = Number(input.value) - 1; show() }
+    plus.onclick = () => { input.value = Number(input.value) + 1; show() }
+    input.addEventListener('input', () => { if (input.value !== '') show() })
+    input.addEventListener('change', show)
+    addButton.onclick = async () => {
+      show()
+      const review = reviewValue()
+      if (review === null) { showError(t('badUrl')); reviewInput.focus(); return }
+      const file = logoInput?.files[0]
+      if (fileProblem(file)) { showError(fileProblem(file)); return }
+      showError('')
+      const qty = Number(input.value)
+      const total = Math.min(p.max * 10, (cart[id] || 0) + qty)
+      if (review) extra(id).review = review
+      setQty(id, total)
+      if (file) { await setLogo(id, file); resetLogo() }
+      addButton.classList.add('added')
+      setTimeout(() => { addButton.classList.remove('added'); addButton.innerHTML = addText }, 1200)
+      openCart()
+    }
+    show()
+  }
+  for (const button of all('[data-buy-add]')) {
+    button.onclick = () => {
+      const box = one(`[data-buy="${button.dataset.buyAdd}"]`)
+      if (box) one('[data-add]', box).click()
+      else { setQty(button.dataset.buyAdd, (cart[button.dataset.buyAdd] || 0) + 1); openCart() }
+    }
+  }
+
+  // Returning from Stripe without paying: reopen the saved cart.
+  const query = new URLSearchParams(location.search)
+  if (query.get('checkout') === 'cancelled') {
+    history.replaceState(null, '', location.pathname + location.hash)
+    if (Object.keys(cart).length) { openCart(); showNotice(escapeHtml(t('cancelled')), 'info') }
+  }
+
+  // Order confirmation page: ask the function for the real payment status.
+  const done = one('[data-order-success]')
+  if (done) {
+    const sessionId = query.get('session_id')
+    const order = query.get('order')
+    const setState = (state, name) => {
+      for (const block of all('[data-state]', done)) block.hidden = block.dataset.state !== state
+      for (const group of all('[data-state-group]', done)) group.hidden = state === 'open'
+      for (const slot of all('[data-name]', done)) slot.textContent = name ? ', ' + name.split(' ')[0] : ''
+      done.dataset.status = state
+    }
+    const showOrder = number => {
+      if (!number) return
+      one('[data-order-number]', done).textContent = number
+      one('[data-order-line]', done).hidden = false
+    }
+    showOrder(order && /^[\w-]{1,40}$/.test(order) ? order : '')
+    if (sessionId && /^cs_[\w]+$/.test(sessionId)) {
+      fetch(S.api + '?session_id=' + encodeURIComponent(sessionId), {headers: {apikey: S.key, Authorization: 'Bearer ' + S.key}})
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(result => {
+          const state = ['paid', 'pending', 'open'].includes(result.status) ? result.status : result.status === 'expired' ? 'open' : 'paid'
+          setState(state, result.name)
+          showOrder(result.orderNumber)
+          if (state !== 'open') clearCart()
+        })
+        .catch(() => { clearCart() /* Keep the default thank-you message: Stripe only redirects here after checkout. */ })
+    }
+  }
+
+  render()
 }
