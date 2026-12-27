@@ -42,10 +42,10 @@ export default {
       ['Finish','Full-color PVC','Matte black metal, metallic engraving','Printed review card'],['Free design proof','Yes','Yes','Yes'],['Free U.S. shipping','Yes','Yes','Yes']],
     customerRating:'Customer rating',
     // Quote dialog
-    qTitle:'Request a quote', qIntro:'Prepare a request to review and copy. Online submission is not available yet.', qProduct:'Product', qSelect:'Select a card',
+    qTitle:'Request a quote', qIntro:'Tell us about your order to prepare a personalized request.', qProduct:'Product', qSelect:'Select a card',
     qMix:'Multiple products', qUnsure:'Help me choose', qQty:'Quantity', qName:'Full name', qEmail:'Work email', qPhone:'Phone', qZip:'ZIP code', qCompany:'Company',
     qDetails:'Project details', qOptional:'(optional)', qPhonePh:'(555) 123-4567', qZipPh:'10001', qDetailsPh:'Logo, brand colors, event date, or anything we should know',
-    qReview:'Review request', qSummary:'Quote request summary', qCopy:'Copy request', qEdit:'Edit details',
+    qReview:'Send request', qSummary:'Quote request summary', qCopy:'Send request', qEdit:'Edit details',
     // Tour dialog
     tourTitle:'How TapNoir works', back:'Back', next:'Next', step:(i,t)=>`Step ${i}. ${t}`,
     tourSteps:[

@@ -17,14 +17,14 @@ const T = es ? {
   labels:['Nombre','Correo','Teléfono','Código postal','Empresa','Producto','Cantidad','Detalles del proyecto'], heading:'Solicitud de cotización TapNoir',
   noteSend:'Revisa tus datos antes de enviar tu solicitud a TapNoir.', noteCopy:'El envío en línea aún no está disponible. Copia tu solicitud para guardarla. Tus datos no se han enviado.',
   send:'Enviar solicitud', copy:'Copiar solicitud', copied:'Solicitud copiada. No se envió ninguna información.', copyHelp:'Usa el comando Copiar de tu dispositivo para guardar el texto seleccionado.',
-  sending:'Enviando…', sent:'Gracias. Tu solicitud se envió a TapNoir.', failed:'No pudimos confirmar el envío. Inténtalo de nuevo o copia tu solicitud.',
+  sending:'Enviando…', sent:'Gracias. Tu solicitud se envió a TapNoir.', failed:'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.',
   done:'Listo', next:'Siguiente', locale:'es-MX'
 } : {
   intro:'Tell us about your order to prepare a personalized request.', rated:r=>'Rated '+r+' out of 5', reviews:'reviews',
   labels:['Name','Email','Phone','ZIP code','Company','Product','Quantity','Project details'], heading:'TapNoir quote request',
   noteSend:'Review your details before sending your request to TapNoir.', noteCopy:'Online submission is not available yet. Copy your request to keep it for later. Your details have not been sent.',
   send:'Send request', copy:'Copy request', copied:'Request copied. No information was sent.', copyHelp:'Use your device’s Copy command to save the selected text.',
-  sending:'Sending…', sent:'Thank you. Your request has been sent to TapNoir.', failed:'We couldn’t confirm delivery. Please try again or copy your request.',
+  sending:'Sending…', sent:'Thank you. Your request has been sent to TapNoir.', failed:'We couldn’t send your request. Check your connection and try again.',
   done:'Done', next:'Next', locale:'en-US'
 }
 
@@ -103,7 +103,8 @@ const summary = one('textarea', review)
 const statusText = one('[role="status"]', review)
 const send = one('#submit-request')
 const edit = one('#edit-request')
-if (quoteEndpoint) one('p', form).textContent = T.intro
+if (quoteEndpoint) one('p', form).textContent = T.intro, send.textContent = T.send
+else form.querySelector('[type="submit"]').textContent = es ? 'Revisar solicitud' : 'Review request'
 // Product pages preselect their own card in the quote form.
 const presets = {classic: 'classic', metal: 'metal', google: 'google', reviews: 'google'}
 
@@ -139,7 +140,7 @@ document.addEventListener('click', event => {
   if (trigger.dataset.qty) form.elements.quantity.value = trigger.dataset.qty
   showProduct()
   if (!send.disabled) {
-    send.hidden = edit.hidden = false
+    send.hidden = edit.hidden = summary.hidden = false
     showReview(false)
   }
   quote.showModal()
@@ -154,15 +155,26 @@ form.addEventListener('submit', event => {
   ].map((value, i) => [T.labels[i], value])
   summary.value = T.heading + '\n\n' + entries.filter(([, value]) => value.trim())
     .map(([label, value]) => label + ': ' + value.trim()).join('\n')
-  one('#review-note').textContent = quoteEndpoint
-    ? T.noteSend
-    : T.noteCopy
-  send.textContent = quoteEndpoint ? T.send : T.copy
+  // With online sending on, the request goes out right away (no review step).
+  if (quoteEndpoint) {
+    if (submitting) return
+    submitting = true
+    form.querySelector('[type="submit"]').textContent = T.sending
+    sendRequest().finally(() => {
+      submitting = false
+      form.querySelector('[type="submit"]').textContent = T.send
+    })
+    return
+  }
+  one('#review-note').textContent = T.noteCopy
+  send.textContent = T.copy
   showReview(true)
 })
+let submitting = false
 
 edit.onclick = () => showReview(false)
-send.onclick = async () => {
+send.onclick = () => sendRequest()
+async function sendRequest() {
   if (!quoteEndpoint) {
     try {
       await navigator.clipboard.writeText(summary.value)
@@ -177,9 +189,12 @@ send.onclick = async () => {
   const fields = form.elements
   const finish = () => {
     one('#review-note').textContent = T.sent
+    // Sent: only the thank-you remains (no copy, retry or edit buttons, no summary).
+    send.hidden = edit.hidden = summary.hidden = true
+    showReview(true)
+    statusText.textContent = ''
     form.reset()
     showProduct()
-    send.hidden = edit.hidden = true
   }
   // Bots fill the hidden "website" field; they get the normal thank-you and nothing is saved.
   if (fields.website.value) return finish()
@@ -233,7 +248,12 @@ send.onclick = async () => {
     if (results.every(result => result.status === 'rejected')) throw new Error('Unable to send')
     finish()
   } catch {
-    statusText.textContent = T.failed
+    // Show the request with Retry and Edit, so nothing typed is lost.
+    one('#review-note').textContent = T.failed
+    send.textContent = T.send
+    send.hidden = edit.hidden = false
+    summary.hidden = true
+    showReview(true)
   } finally {
     send.textContent = T.send
     edit.disabled = send.disabled = false

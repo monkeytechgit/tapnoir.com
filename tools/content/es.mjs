@@ -41,10 +41,10 @@ export default {
       ['NFC y código QR','Sí','Sí','Sí'],['Agenda y formularios de leads','Sí','Sí','No'],['Métricas del perfil','Sí','Sí','No'],
       ['Acabado','PVC a todo color','Metal negro mate, grabado metálico','Tarjeta de reseñas impresa'],['Prueba de diseño gratis','Sí','Sí','Sí'],['Envío gratis a todo México','Sí','Sí','Sí']],
     customerRating:'Calificación de clientes',
-    qTitle:'Solicitar cotización', qIntro:'Prepara una solicitud para revisarla y copiarla. El envío en línea todavía no está disponible.', qProduct:'Producto', qSelect:'Elige una tarjeta',
+    qTitle:'Solicitar cotización', qIntro:'Cuéntanos sobre tu pedido para preparar una solicitud personalizada.', qProduct:'Producto', qSelect:'Elige una tarjeta',
     qMix:'Varios productos', qUnsure:'Ayúdame a elegir', qQty:'Cantidad', qName:'Nombre completo', qEmail:'Correo de trabajo', qPhone:'Teléfono', qZip:'Código postal', qCompany:'Empresa',
     qDetails:'Detalles del proyecto', qOptional:'(opcional)', qPhonePh:'55 1234 5678', qZipPh:'06600', qDetailsPh:'Logo, colores de marca, fecha del evento o lo que debamos saber',
-    qReview:'Revisar solicitud', qSummary:'Resumen de la solicitud de cotización', qCopy:'Copiar solicitud', qEdit:'Editar datos',
+    qReview:'Enviar solicitud', qSummary:'Resumen de la solicitud de cotización', qCopy:'Enviar solicitud', qEdit:'Editar datos',
     tourTitle:'Cómo funciona TapNoir', back:'Atrás', next:'Siguiente', step:(i,t)=>`Paso ${i}. ${t}`,
     tourSteps:[
       ['Toca o escanea.','Acerca la tarjeta a un celular con NFC desbloqueado y abre la notificación. La cámara también puede escanear el código QR.','assets/paso4.webp','Una tarjeta de presentación junto a un celular'],
