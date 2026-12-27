@@ -64,10 +64,10 @@ export const CATALOG: Record<ProductId, Product> = {
     id: 'pvc',
     name: { mx: 'Tarjeta de presentación digital NFC en PVC', us: 'PVC NFC Digital Business Card' },
     stripeProductId: 'prod_VsuVQCvsm6zUsC',
-    max: 9, // 10 or more: team quote
+    max: 999, // largest quantity per order; teams can also ask for a quote
     compareAt: { mx: 1149, us: 64.99 },
     tiers: [
-      { min: 5, label: '5_to_9', mxn: 549, stripePriceId: 'price_1Ur8h9CjDEHv1VD6ss2fbnwx', usd: 34.99 },
+      { min: 5, label: '5_plus', mxn: 549, stripePriceId: 'price_1Ur8h9CjDEHv1VD6ss2fbnwx', usd: 34.99 },
       { min: 2, label: '2_to_4', mxn: 649, stripePriceId: 'price_1Ur8h9CjDEHv1VD6tyfdAIsR', usd: 39.99 },
       { min: 1, label: '1', mxn: 799, stripePriceId: 'price_1Ur8gdCjDEHv1VD635tXpcfP', usd: 49.99 },
     ],
@@ -76,10 +76,10 @@ export const CATALOG: Record<ProductId, Product> = {
     id: 'metal',
     name: { mx: 'Tarjeta de presentación NFC metálica negro mate', us: 'Matte Black Metal NFC Business Card' },
     stripeProductId: 'prod_VsuXXldpB9Buim',
-    max: 9,
+    max: 999,
     compareAt: { mx: 1599, us: 89.99 },
     tiers: [
-      { min: 5, label: '5_to_9', mxn: 749, stripePriceId: 'price_1Ur8iNCjDEHv1VD6DdMbHgCX', usd: 47.99 },
+      { min: 5, label: '5_plus', mxn: 749, stripePriceId: 'price_1Ur8iNCjDEHv1VD6DdMbHgCX', usd: 47.99 },
       { min: 2, label: '2_to_4', mxn: 849, stripePriceId: 'price_1Ur8iCCjDEHv1VD6sIktfTwl', usd: 54.99 },
       { min: 1, label: '1', mxn: 1099, stripePriceId: 'price_1Ur8hxCjDEHv1VD62bUnjfr2', usd: 69.99 },
     ],
@@ -88,7 +88,7 @@ export const CATALOG: Record<ProductId, Product> = {
     id: 'google',
     name: { mx: 'Tarjeta NFC para reseñas de Google', us: 'Google Review NFC Card' },
     stripeProductId: 'prod_VsuYNibQTtlpNA',
-    max: 50, // more than 50: quote
+    max: 999,
     compareAt: { mx: 899, us: 49.99 },
     tiers: [
       { min: 10, label: '10_plus', mxn: 200, stripePriceId: 'price_1Ur8kNCjDEHv1VD6wIxpslTq', usd: 13.99 },

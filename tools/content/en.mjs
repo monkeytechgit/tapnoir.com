@@ -198,7 +198,7 @@ export default {
     addToCart:'Add to cart', choosePack:'Choose your pack', each:'each', from:'From', regular:'Regular price',
     tier:(min,max)=>min===max?`${min} card`:max?`${min}–${max} cards`:`${min}+ cards`,
     recommended:'Recommended', bestValue:'Best value', save:p=>`Save ${p}%`,
-    teamTier:'10 or more', teamNote:'Special team pricing', bigQuote:n=>`Need more than ${n}? Get special pricing.`,
+    teamTier:'Teams of 10+', teamNote:'Ask for special pricing', bigQuote:n=>`Need more than ${n}? Get special pricing.`,
     qty:'Quantity', total:'Total', secure:'Secure checkout with Stripe', shipLine:'Free shipping across the U.S.',
     delivery:'Delivered 3–5 business days after you approve your design.',
     cart:'Your cart', openCart:'Open cart', closeCart:'Close cart', empty:'Your cart is empty.', browse:'Shop cards',

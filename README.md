@@ -51,7 +51,7 @@ Each product page has a buy box (packs, quantity, add to cart) and every page ha
   - `tools/content/shop.mjs`: the prices shown on the site, the struck-through regular prices, and the purchase limits.
   - `CATALOG` in `supabase/functions/checkout-tapnoir/index.ts`: the prices that are charged. Mexico uses the Stripe price IDs. The U.S. uses the same Stripe products with USD amounts set in the function.
   - The function never trusts the browser: it recalculates every amount, and it cancels the session if Stripe's total does not match the catalog.
-- **Limits:** PVC and metal sell up to 9 cards per order; 10 or more goes to a quote request. The Google review card sells up to 50.
+- **Limits:** up to 999 cards per product and order; the last price tier applies from its minimum up. Teams of 10+ (PVC, metal) and orders over 50 (Google) also see an optional link to request special pricing. The limit (`max`) and that threshold (`quoteFrom`) are in `shop.mjs`; `max` must match `CATALOG` in the function.
 - **Flow:**
   1. The cart sends the products and quantities to `checkout-tapnoir`.
   2. The function saves the order in `orders` and `order_items` with `platform = 'tapnoir'`, and creates the Stripe Checkout session (free shipping, 3–5 business days, phone required).

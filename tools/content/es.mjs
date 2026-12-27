@@ -196,7 +196,7 @@ export default {
     addToCart:'Agregar al carrito', choosePack:'Elige tu paquete', each:'c/u', from:'Desde', regular:'Precio regular',
     tier:(min,max)=>min===max?`${min} pieza`:max?`${min} a ${max} piezas`:`${min} o más piezas`,
     recommended:'Recomendado', bestValue:'Mejor precio', save:p=>`Ahorra ${p}%`,
-    teamTier:'10 o más', teamNote:'Precio especial para equipos', bigQuote:n=>`¿Más de ${n} piezas? Te hacemos precio especial.`,
+    teamTier:'Equipos de 10+', teamNote:'Pide un precio especial', bigQuote:n=>`¿Más de ${n} piezas? Te hacemos precio especial.`,
     qty:'Cantidad', total:'Total', secure:'Pago seguro con Stripe', shipLine:'Envío gratis a todo México',
     delivery:'Entrega de 3 a 5 días hábiles después de aprobar tu diseño.',
     cart:'Tu carrito', openCart:'Abrir carrito', closeCart:'Cerrar carrito', empty:'Tu carrito está vacío.', browse:'Ver tarjetas',

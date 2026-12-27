@@ -809,7 +809,7 @@ if (shopData) {
       if (fileProblem(file)) { showError(fileProblem(file)); return }
       showError('')
       const qty = Number(input.value)
-      const total = Math.min(p.max * 10, (cart[id] || 0) + qty)
+      const total = Math.min(p.max, (cart[id] || 0) + qty)
       if (review) extra(id).review = review
       setQty(id, total)
       if (file) { await setLogo(id, file); resetLogo() }

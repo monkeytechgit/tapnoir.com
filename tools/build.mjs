@@ -481,8 +481,8 @@ function buyBox(k, card) {
   const {L, market, price, cur} = k
   const S = L.shop, item = shop[card.id], tiers = item.tiers[market], compare = item.compare[market]
   const pct = p => Math.round((1 - p / compare) * 100)
-  const ranges = tiers.map(([min, p], i) => ({min, p, max: tiers[i + 1] ? tiers[i + 1][0] - 1 : item.max}))
-  const team = item.max < 10
+  const ranges = tiers.map(([min, p], i) => ({min, p, max: tiers[i + 1] ? tiers[i + 1][0] - 1 : null}))
+  const team = item.quoteFrom <= 10
   return `<div class="buybox" data-buy="${card.id}">
         <div class="price-row">
           <b class="price" data-price>${price(ranges[0].p)}</b><span class="price-note" data-price-note>${cur}</span>
@@ -504,7 +504,7 @@ function buyBox(k, card) {
               <span class="tier-save">${L.ui.quote}${icon('arrow')}</span>
             </button>` : ''}
           </div>
-          ${team ? '' : `<button class="link big-quote" type="button" data-quote="${card.id}" data-qty="${item.max + 1}">${S.bigQuote(item.max)}</button>`}
+          ${team ? '' : `<button class="link big-quote" type="button" data-quote="${card.id}" data-qty="${item.quoteFrom}">${S.bigQuote(item.quoteFrom - 1)}</button>`}
         </fieldset>
         <div class="qty-row">
           <span class="qty-label" id="qty-${card.id}">${S.qty}</span>
