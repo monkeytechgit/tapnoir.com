@@ -103,6 +103,7 @@ const summary = one('textarea', review)
 const statusText = one('[role="status"]', review)
 const send = one('#submit-request')
 const edit = one('#edit-request')
+const sentIcon = one('.sent-icon', review)
 if (quoteEndpoint) one('p', form).textContent = T.intro, send.textContent = T.send
 else form.querySelector('[type="submit"]').textContent = es ? 'Revisar solicitud' : 'Review request'
 // Product pages preselect their own card in the quote form.
@@ -141,6 +142,8 @@ document.addEventListener('click', event => {
   showProduct()
   if (!send.disabled) {
     send.hidden = edit.hidden = summary.hidden = false
+    sentIcon.hidden = true
+    review.classList.remove('sent')
     showReview(false)
   }
   quote.showModal()
@@ -191,6 +194,8 @@ async function sendRequest() {
     one('#review-note').textContent = T.sent
     // Sent: only the thank-you remains (no copy, retry or edit buttons, no summary).
     send.hidden = edit.hidden = summary.hidden = true
+    sentIcon.hidden = false
+    review.classList.add('sent')
     showReview(true)
     statusText.textContent = ''
     form.reset()
@@ -253,6 +258,8 @@ async function sendRequest() {
     send.textContent = T.send
     send.hidden = edit.hidden = false
     summary.hidden = true
+    sentIcon.hidden = true
+    review.classList.remove('sent')
     showReview(true)
   } finally {
     send.textContent = T.send

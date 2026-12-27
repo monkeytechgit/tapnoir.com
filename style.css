@@ -1082,3 +1082,11 @@ dialog.cart-drawer[open]{display:flex;animation:slide-in .38s var(--ease)}
 .cart-file{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:9px;font-size:.8rem;color:#2c2d30;overflow-wrap:anywhere}
 .cart-file.muted{color:var(--text)}
 .cart-file .link{font-size:.8rem;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Quote sent: check mark above the thank-you message. */
+.sent-icon{display:grid;place-items:center;width:64px;height:64px;margin:6px auto 18px;border-radius:50%;background:var(--ink);color:white;animation:enter .45s var(--ease) both}
+.sent-icon .icon{width:30px;height:30px;stroke-width:2.6}
+#review.sent{text-align:center;padding-bottom:6px}
+#review.sent #review-note{font-size:1.08rem;color:var(--ink);max-width:380px;margin-inline:auto}
+.quote:has(#review.sent:not([hidden])) h2{text-align:center}
+.quote:has(#review.sent:not([hidden])) .sent-icon{margin-top:22px}

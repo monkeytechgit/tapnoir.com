@@ -206,6 +206,7 @@ function dialogs(k) {
       <button type="submit" class="button">${L.ui.qReview}</button>
     </form>
     <div id="review" hidden>
+      <span class="sent-icon" aria-hidden="true" hidden>${icon('check')}</span>
       <p id="review-note"></p>
       <textarea aria-label="${L.ui.qSummary}" readonly rows="8"></textarea>
       <div class="actions"><button class="button" id="submit-request" type="button">${L.ui.qCopy}</button>
