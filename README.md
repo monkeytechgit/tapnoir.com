@@ -35,6 +35,10 @@ The quote form saves each request in the Supabase table `public.quote_requests`,
   | Project details | `message` |
 
   The site also saves `locale` (`en-US` or `es-MX`) and `source_page`, the page path.
+- **Email:** each request is also emailed with EmailJS (service `service_gshjpyg`, template `template_y4y0gl8`). The settings are in `emailjs` at the top of `app.js`.
+  - Template fields: `title`, `nombre`, `empresa`, `correo`, `telefono`, `producto`, `cantidad`, `entrega` (the ZIP code), and `descripcion`. The site also sends `reply_to`, `plataforma`, and `pagina`.
+  - `title` starts with "TapNoir |" and says which site sent the request.
+  - The database row and the email go out at the same time. The visitor sees the confirmation if at least one of them arrives.
 - **Spam:** a hidden `website` field catches simple bots. Their requests are not sent.
 - **If sending fails,** the visitor sees an error and can copy the request instead.
 

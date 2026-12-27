@@ -4,6 +4,9 @@
 // sending off; visitors can then copy their request instead.
 const quoteEndpoint = 'https://ejhkjyofrazyxtxkohfo.supabase.co/rest/v1/quote_requests'
 const quoteKey = 'sb_publishable_ribBhkoG7aMUFCYPdTz31A_771e34uJ'
+// Each request is also emailed to the TapNoir team with EmailJS (template "Nueva solicitud de cotización").
+// The EmailJS public key is meant to be public. Set emailjs.publicKey to '' to stop the emails.
+const emailjs = {service: 'service_gshjpyg', template: 'template_y4y0gl8', publicKey: '5vTFdcXJ0G3y7ZaPs'}
 // Form product values → solution_type, using the same product ids as TapLoop orders.
 const solutionTypes = {classic: 'pvc', metal: 'metal', google: 'google', mix: 'mix', unsure: 'unsure'}
 
@@ -194,16 +197,40 @@ send.onclick = async () => {
     locale: es ? 'es-MX' : 'en-US',
     source_page: location.pathname
   }
+  // Email fields, named as in the EmailJS template. The template is in Spanish for both sites.
+  const email = {
+    title: 'TapNoir | Nueva solicitud de cotización de ' + record.full_name + (es ? ' (sitio en español, México)' : ' (sitio en inglés, EE. UU.)'),
+    nombre: record.full_name,
+    empresa: record.company || 'Sin empresa',
+    correo: record.email,
+    telefono: record.phone || 'No indicado',
+    producto: fields.product.selectedOptions[0].textContent.trim(),
+    cantidad: String(record.approximate_quantity),
+    entrega: record.postal_code ? 'C.P. ' + record.postal_code : 'No indicada',
+    descripcion: record.message || 'Sin descripción',
+    reply_to: record.email,
+    plataforma: 'TapNoir',
+    pagina: location.origin + location.pathname
+  }
   edit.disabled = send.disabled = true
   send.textContent = T.sending
   try {
-    const response = await fetch(quoteEndpoint, {
+    // The database and the email go out together; the request counts as sent if either one arrives.
+    const saved = fetch(quoteEndpoint, {
       method: 'POST',
       headers: {'Content-Type': 'application/json', apikey: quoteKey, Prefer: 'return=minimal'},
       body: JSON.stringify(record),
       signal: AbortSignal.timeout(15000)
-    })
-    if (!response.ok) throw new Error('Unable to send')
+    }).then(response => { if (!response.ok) throw new Error('Database ' + response.status) })
+    const mailed = !emailjs.publicKey ? Promise.reject(new Error('Email off')) : fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({service_id: emailjs.service, template_id: emailjs.template, user_id: emailjs.publicKey, template_params: email}),
+      signal: AbortSignal.timeout(15000)
+    }).then(response => { if (!response.ok) throw new Error('EmailJS ' + response.status) })
+    const results = await Promise.allSettled([saved, mailed])
+    for (const result of results) if (result.status === 'rejected' && result.reason?.message !== 'Email off') console.warn('Quote request:', result.reason)
+    if (results.every(result => result.status === 'rejected')) throw new Error('Unable to send')
     finish()
   } catch {
     statusText.textContent = T.failed
